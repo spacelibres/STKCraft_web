@@ -6,6 +6,11 @@ The site follows a simple release rule: **every commit that changes the product 
 step**. The smallest version component goes up by one, and the matching section is added in the
 same commit. `pnpm build` enforces the match between `package.json` and the newest heading.
 
+## [0.1.17] — 2026-12-17 — Interactive orbital workspace
+
+- Project the NASA/NOAA VIIRS night mosaic onto a rotatable globe with Earth occlusion.
+- Link 576 simulated LEO satellites, Madrid visibility, ISS pass peaks, elevation curves and variable-speed replay in four languages.
+
 ## [0.1.16] — 2026-12-17 — spacelibre identity and multilingual website
 
 ### Changed

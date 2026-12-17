@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { geoCircle, geoOrthographic, geoPath } from "d3-geo";
 import type { Feature, MultiPolygon } from "geojson";
 import { LAND } from "@/lib/land";
 import type { SiteContent } from "@/lib/content";
 
-type Layer = "track" | "cone" | "labels";
+type Layer = "fleet" | "track" | "cone" | "labels";
 type ConsoleCopy = SiteContent["workspace"]["console"];
 
 const R = 6371;
@@ -15,10 +21,14 @@ const INC = (51.6 * Math.PI) / 180;
 const PERIOD = 92.7;
 const DAY = 1440;
 const EARTH_ROTATION = 1436;
-const STATION = { lat: (40.4 * Math.PI) / 180, lon: (-3.7 * Math.PI) / 180, minElevation: 10 };
+const STATION = {
+  lat: (40.4 * Math.PI) / 180,
+  lon: (-3.7 * Math.PI) / 180,
+  minElevation: 10,
+};
 const U0 = -0.6;
 const LON0 = (-8 * Math.PI) / 180;
-const CENTER = { lat: 22, lon: -8 };
+const CENTER = { lat: 18, lon: -28 };
 const LAND_FEATURE: Feature<MultiPolygon> = {
   type: "Feature",
   properties: {},
@@ -49,27 +59,39 @@ function elevationFor(sat: { lat: number; lon: number }) {
     Math.sin(STATION.lat) * Math.sin(sat.lat) +
     Math.cos(STATION.lat) * Math.cos(sat.lat) * Math.cos(dLon);
   const c = Math.acos(Math.max(-1, Math.min(1, cosC)));
-  return (
-    (Math.atan2(Math.cos(c) - R / (R + ALT), Math.sin(c)) * 180) / Math.PI
-  );
+  return (Math.atan2(Math.cos(c) - R / (R + ALT), Math.sin(c)) * 180) / Math.PI;
 }
 
-type PassWindow = { start: number; end: number; max: number };
+type PassWindow = { start: number; end: number; peak: number; max: number };
 
 function findWindows(): PassWindow[] {
   const windows: PassWindow[] = [];
-  let open: { start: number; max: number } | null = null;
-  for (let minute = 0; minute < DAY; minute += 1) {
+  let open: { start: number; peak: number; max: number } | null = null;
+  for (let minute = 0; minute < DAY; minute += 1 / 16) {
     const elevation = elevationFor(subpoint(minute));
     if (elevation >= STATION.minElevation) {
-      if (!open) open = { start: minute, max: elevation };
-      else open.max = Math.max(open.max, elevation);
+      if (!open) open = { start: minute, peak: minute, max: elevation };
+      else if (elevation > open.max) {
+        open.max = elevation;
+        open.peak = minute;
+      }
     } else if (open) {
-      windows.push({ start: open.start, end: minute - 1, max: open.max });
+      windows.push({
+        peak: open.peak,
+        start: open.start,
+        end: minute - 1 / 16,
+        max: open.max,
+      });
       open = null;
     }
   }
-  if (open) windows.push({ start: open.start, end: DAY - 1, max: open.max });
+  if (open)
+    windows.push({
+      peak: open.peak,
+      start: open.start,
+      end: DAY - 1,
+      max: open.max,
+    });
   return windows;
 }
 
@@ -81,32 +103,20 @@ function distanceFor(sat: { lat: number; lon: number }) {
     Math.sin(STATION.lat) * Math.sin(sat.lat) +
     Math.cos(STATION.lat) * Math.cos(sat.lat) * Math.cos(dLon);
   const c = Math.acos(Math.max(-1, Math.min(1, cosC)));
-  return Math.sqrt(R * R + (R + ALT) * (R + ALT) - 2 * R * (R + ALT) * Math.cos(c));
-}
-
-function destination(lat: number, lon: number, bearing: number, angular: number) {
-  const lat2 = Math.asin(
-    Math.sin(lat) * Math.cos(angular) +
-      Math.cos(lat) * Math.sin(angular) * Math.cos(bearing),
+  return Math.sqrt(
+    R * R + (R + ALT) * (R + ALT) - 2 * R * (R + ALT) * Math.cos(c),
   );
-  const lon2 =
-    lon +
-    Math.atan2(
-      Math.sin(bearing) * Math.sin(angular) * Math.cos(lat),
-      Math.cos(angular) - Math.sin(lat) * Math.sin(lat2),
-    );
-  return [wrapLon(lon2), lat2] as [number, number];
 }
 
-const FOOTPRINT = Array.from({ length: 72 }, (_, index) =>
-  destination(STATION.lat, STATION.lon, (index / 72) * Math.PI * 2, 0.17),
-);
-FOOTPRINT.push(FOOTPRINT[0]);
-
+const DEG = 180 / Math.PI;
+const mask = STATION.minElevation / DEG;
+const footprint = geoCircle()
+  .center([STATION.lon * DEG, STATION.lat * DEG])
+  .radius((Math.acos((R / (R + ALT)) * Math.cos(mask)) - mask) * DEG)();
 function unwrapTrack(minutes: number) {
   const points: [number, number][] = [];
   let previous: number | null = null;
-  for (let offset = -PERIOD / 2; offset <= PERIOD / 2; offset += 1) {
+  for (let offset = -PERIOD / 2; offset <= PERIOD / 2; offset += 0.35) {
     const sat = subpoint(minutes + offset);
     let lon = (sat.lon * 180) / Math.PI;
     if (previous !== null) {
@@ -123,7 +133,8 @@ function formatMinutes(minutes: number, seconds = false) {
   const normalized = ((minutes % DAY) + DAY) % DAY;
   const hour = Math.floor(normalized / 60);
   const minute = Math.floor(normalized % 60);
-  if (!seconds) return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+  if (!seconds)
+    return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
   const second = Math.floor((normalized % 1) * 60);
   return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
 }
@@ -136,7 +147,7 @@ function makeStars() {
     value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
     return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
   };
-  return Array.from({ length: 130 }, () => ({
+  return Array.from({ length: 540 }, () => ({
     x: random(),
     y: random(),
     r: 0.35 + random() * 0.8,
@@ -145,343 +156,515 @@ function makeStars() {
 }
 const STARS = makeStars();
 
+type Camera = typeof CENTER & { zoom: number };
+const home = { ...CENTER, zoom: 1 };
+const tau = Math.PI * 2;
+const clamp = (x: number, limit: number) =>
+  Math.max(-limit, Math.min(limit, x));
+
+// Sample the night texture once per camera change. Playback only redraws the orbital overlay.
+function paintEarth(
+  canvas: HTMLCanvasElement,
+  camera: Camera,
+  texture: ImageData | null,
+) {
+  const ctx = canvas.getContext("2d")!;
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  const dpr = Math.min(2, devicePixelRatio);
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.scale(dpr, dpr);
+  const x = w / 2,
+    y = h / 2;
+  const r = Math.min(w * 0.405, h * 0.405) * camera.zoom;
+  const projection = geoOrthographic()
+    .translate([x, y])
+    .scale(r)
+    .rotate([-camera.lon, -camera.lat]);
+  const path = geoPath(projection, ctx);
+  const halo = ctx.createRadialGradient(x, y, r * 0.9, x, y, r * 1.36);
+  halo.addColorStop(0, "#007bff");
+  halo.addColorStop(0.22, "#206ac4");
+  halo.addColorStop(0.3, "#092959");
+  halo.addColorStop(1, "#020712");
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, w, h);
+  for (const star of STARS) {
+    ctx.fillStyle = "rgba(188,218,255," + star.a + ")";
+    ctx.fillRect(star.x * w, star.y * h, star.r, star.r);
+  }
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, tau);
+  ctx.fillStyle = "#062049";
+  ctx.fill();
+  if (texture) {
+    const side = Math.min(1400, Math.ceil(2 * r * dpr));
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = side;
+    const c = tile.getContext("2d")!;
+    const pixels = c.createImageData(side, side);
+    const a = camera.lat / DEG,
+      sin = Math.sin(a),
+      cos = Math.cos(a);
+    const src = texture.data;
+    for (let j = 0; j < side; j++) {
+      const v = 1 - ((j + 0.5) * 2) / side;
+      for (let i = 0; i < side; i++) {
+        const u = ((i + 0.5) * 2) / side - 1;
+        const z = Math.sqrt(1 - u * u - v * v);
+        if (!Number.isFinite(z)) continue;
+        const lon = Math.atan2(u, z * cos - v * sin) + camera.lon / DEG;
+        const lat = Math.asin(clamp(v * cos + z * sin, 1));
+        const tx = Math.floor(
+          ((((lon / tau + 0.5) % 1) + 1) % 1) * texture.width,
+        );
+        const ty = Math.min(
+          texture.height - 1,
+          Math.floor((0.5 - lat / Math.PI) * texture.height),
+        );
+        const k = (ty * texture.width + tx) * 4,
+          l = (j * side + i) * 4;
+        const rim = (1 - z) ** 3 * (1.2 + 0.55 * v - 0.25 * u);
+        const light = 0.68 + 0.36 * v - 0.22 * u;
+        pixels.data[l] = src[k] * 1.34 + 3 + 67 * rim;
+        pixels.data[l + 1] = src[k + 1] * 1.16 + 15 * light + 132 * rim;
+        pixels.data[l + 2] = src[k + 2] * 0.82 + 36 * light + 190 * rim;
+        pixels.data[l + 3] = 255;
+      }
+    }
+    c.putImageData(pixels, 0, 0);
+    ctx.drawImage(tile, x - r, y - r, 2 * r, 2 * r);
+  }
+  ctx.beginPath();
+  path(LAND_FEATURE);
+  ctx.strokeStyle = "#81c4ff55";
+  ctx.lineWidth = 0.55;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, tau);
+  ctx.strokeStyle = "#9bdcff";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  return { projection, x, y, r, w, h, dpr };
+}
+
+function fleetAt(time: number) {
+  const rotation = (tau * time) / EARTH_ROTATION;
+  return Array.from({ length: 24 * 24 }, (_, i) => {
+    const plane = Math.floor(i / 24);
+    const phase = tau * (time / PERIOD + ((i % 24) + plane / 24) / 24);
+    const lat = Math.asin(Math.sin(INC) * Math.sin(phase));
+    const lon =
+      Math.atan2(Math.cos(INC) * Math.sin(phase), Math.cos(phase)) +
+      (plane * tau) / 24 -
+      rotation;
+    return {
+      lat,
+      lon,
+      visible: elevationFor({ lat, lon }) >= STATION.minElevation,
+    };
+  });
+}
+
+type Point = [number, number];
+function renderScene(
+  canvas: HTMLCanvasElement,
+  view: ReturnType<typeof paintEarth>,
+  time: number,
+  layers: Record<Layer, boolean>,
+  fleet: ReturnType<typeof fleetAt>,
+  copy: ConsoleCopy,
+) {
+  const { x, y, r, w, h, dpr, projection } = view;
+  const ctx = canvas.getContext("2d")!;
+  if (
+    canvas.width !== Math.floor(w * dpr) ||
+    canvas.height !== Math.floor(h * dpr)
+  ) {
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const path = geoPath(projection, ctx);
+  const [lon0, lat0] = projection.rotate().map((v) => -v / DEG);
+  const sin = Math.sin(lat0),
+    cos = Math.cos(lat0);
+  function project(
+    { lon, lat }: typeof STATION | ReturnType<typeof subpoint>,
+    altitude = ALT,
+  ): Point | null {
+    const dx = Math.cos(lat) * Math.sin(lon - lon0);
+    const dy = Math.sin(lat) * cos - Math.cos(lat) * Math.cos(lon - lon0) * sin;
+    const depth =
+      Math.sin(lat) * sin + Math.cos(lat) * Math.cos(lon - lon0) * cos;
+    const scale = 1 + altitude / R;
+    if (depth < 0 && (dx * dx + dy * dy) * scale * scale < 1) return null;
+    return [x + r * scale * dx, y - r * scale * dy];
+  }
+  function line(a: Point, b: Point, color: string, width = 1) {
+    ctx.beginPath();
+    ctx.moveTo(...a);
+    ctx.lineTo(...b);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  function dot(p: Point, size: number, color: string) {
+    ctx.beginPath();
+    ctx.arc(...p, size, 0, tau);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  const station = project(STATION, 0);
+  const sat = subpoint(time),
+    iss = project(sat);
+  if (layers.cone) {
+    ctx.beginPath();
+    path(footprint);
+    ctx.fillStyle = "#007bff42";
+    ctx.fill();
+    ctx.strokeStyle = "#5abaff";
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+  }
+  if (layers.track) {
+    ctx.beginPath();
+    path({ type: "LineString", coordinates: unwrapTrack(time) });
+    ctx.setLineDash([3, 5]);
+    ctx.strokeStyle = "#ffbaa4";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    let prev = null;
+    for (let i = -180; i <= 180; i++) {
+      const offset = (i * PERIOD) / 360;
+      const point = subpoint(time + offset);
+      point.lon += (tau * offset) / EARTH_ROTATION;
+      const pos = project(point);
+      if (prev && pos) line(prev, pos, i <= 0 ? "#ff664e" : "#ff9883", 1.7);
+      prev = pos;
+    }
+  }
+  if (layers.fleet)
+    for (const s of fleet) {
+      const p = project(s);
+      if (!p) continue;
+      if (s.visible && station && layers.cone) line(station, p, "#60f2cfaa");
+      dot(p, s.visible ? 2.3 : 1.15, s.visible ? "#76ffdb" : "#95d6ffd9");
+      if (s.visible) dot(p, 5, "#55ffcf30");
+    }
+  if (
+    station &&
+    iss &&
+    layers.cone &&
+    elevationFor(sat) >= STATION.minElevation
+  )
+    line(station, iss, "#fff", 1.8);
+  function marker(
+    p: Point | null,
+    name: string,
+    color: string,
+    direction: number,
+  ) {
+    if (!p) return;
+    dot(p, 11, color + "40");
+    dot(p, 5, "white");
+    dot(p, 3.5, color);
+    if (!layers.labels) return;
+    ctx.font = "bold 12px Arial, sans-serif";
+    const width = ctx.measureText(name).width + 16;
+    const left = Math.max(
+      6,
+      Math.min(
+        w - width - 6,
+        p[0] + direction * 32 - (direction < 0 ? width : 0),
+      ),
+    );
+    const top = Math.max(32, Math.min(h - 62, p[1] + direction * 36 - 12));
+    line(p, [left + width / 2, top + 12], color);
+    ctx.fillStyle = "#061324ed";
+    ctx.fillRect(left, top, width, 24);
+    ctx.fillStyle = "white";
+    ctx.fillText(name, left + 8, top + 16);
+  }
+  marker(station, copy.station, "#259bff", 1);
+  marker(iss, copy.satellite, "#ff593f", -1);
+}
+const initial = WINDOWS.reduce((best, p) => (p.max > best.max ? p : best));
+const speeds = [1, 30, 120, 720];
+
 export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const firstStart = WINDOWS[0]?.start ?? 0;
-  const [time, setTime] = useState(() => Math.max(0, firstStart - 8));
+  const earth = useRef<HTMLCanvasElement>(null);
+  const overlay = useRef<HTMLCanvasElement>(null);
+  const drag = useRef<{ x: number; y: number; camera: Camera } | null>(null);
+  const [size, setSize] = useState(0);
+  const [camera, setCamera] = useState(home);
+  const [texture, setTexture] = useState<ImageData | null>(null);
+  const [view, setView] = useState<ReturnType<typeof paintEarth>>();
+  const [time, setTime] = useState(initial.peak - 1.5);
   const [playing, setPlaying] = useState(false);
-  const [layers, setLayers] = useState<Record<Layer, boolean>>({
+  const [speed, setSpeed] = useState(30);
+  const [layers, setLayers] = useState({
     track: true,
     cone: true,
     labels: true,
+    fleet: true,
   });
-
-  const sat = useMemo(() => subpoint(time), [time]);
-  const elevation = useMemo(() => elevationFor(sat), [sat]);
-  const distance = useMemo(() => distanceFor(sat), [sat]);
-  const inPass = elevation >= STATION.minElevation;
-  const activeWindow = WINDOWS.find((window) => time >= window.start && time <= window.end);
-  const nextWindow =
-    WINDOWS.find((window) => window.start > time) ?? WINDOWS[0];
-  const nextIsTomorrow = Boolean(nextWindow && nextWindow.start <= time);
+  const fleet = useMemo(() => fleetAt(time), [time]);
+  const sat = subpoint(time);
+  const elevation = elevationFor(sat);
+  const active = WINDOWS.find((p) => time >= p.start && time <= p.end);
+  const next = WINDOWS.find((p) => p.start > time);
+  const selected = active ?? next ?? WINDOWS[WINDOWS.length - 1];
+  const graph = useMemo(
+    () =>
+      Array.from({ length: 101 }, (_, i) => {
+        const m = selected.start + ((selected.end - selected.start) * i) / 100;
+        return i * 2 + "," + (62 - elevationFor(subpoint(m)) * 0.65);
+      }).join(" "),
+    [selected],
+  );
 
   useEffect(() => {
-    if (!playing) return;
-    let last = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const delta = (now - last) / 1000;
-      last = now;
-      setTime((current) => (current + delta * 12) % DAY);
-      frame = requestAnimationFrame(tick);
+    const image = new Image();
+    image.onload = () => {
+      const temp = document.createElement("canvas");
+      temp.width = image.width;
+      temp.height = image.height;
+      const c = temp.getContext("2d")!;
+      c.drawImage(image, 0, 0);
+      setTexture(c.getImageData(0, 0, image.width, image.height));
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [playing]);
-
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          image.src = "/earth-viirs.png";
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(earth.current!);
+    return () => {
+      observer.disconnect();
+      image.onload = null;
+    };
+  }, []);
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    function draw() {
-      if (!canvas || !context) return;
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.max(1, rect.width);
-      const height = Math.max(1, rect.height);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      context.clearRect(0, 0, width, height);
-
-      const background = context.createLinearGradient(0, 0, 0, height);
-      background.addColorStop(0, "#060a10");
-      background.addColorStop(1, "#04070b");
-      context.fillStyle = background;
-      context.fillRect(0, 0, width, height);
-
-      for (const star of STARS) {
-        context.beginPath();
-        context.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2);
-        context.fillStyle = `rgba(205,224,244,${star.a})`;
-        context.fill();
-      }
-
-      const cx = width * 0.5;
-      const cy = height * 0.49;
-      const radius = Math.min(width * 0.405, height * 0.445);
-      const projection = geoOrthographic()
-        .translate([cx, cy])
-        .scale(radius)
-        .rotate([-CENTER.lon, -CENTER.lat])
-        .clipAngle(90);
-      const path = geoPath(projection, context);
-      const stationPoint = projection([
-        (STATION.lon * 180) / Math.PI,
-        (STATION.lat * 180) / Math.PI,
-      ]);
-      const satellitePoint = projection([
-        (sat.lon * 180) / Math.PI,
-        (sat.lat * 180) / Math.PI,
-      ]);
-
-      context.save();
-      context.beginPath();
-      context.arc(cx, cy, radius, 0, Math.PI * 2);
-      context.shadowColor = "rgba(0,123,255,0.48)";
-      context.shadowBlur = 38;
-      context.fillStyle = "#071421";
-      context.fill();
-      context.shadowBlur = 0;
-      context.clip();
-
-      const ocean = context.createRadialGradient(
-        cx - radius * 0.38,
-        cy - radius * 0.45,
-        radius * 0.08,
-        cx,
-        cy,
-        radius * 1.1,
-      );
-      ocean.addColorStop(0, "#0f2b44");
-      ocean.addColorStop(0.6, "#0a1e31");
-      ocean.addColorStop(1, "#06121f");
-      context.fillStyle = ocean;
-      context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-
-      context.beginPath();
-      path(LAND_FEATURE);
-      context.fillStyle = "#1b4b6e";
-      context.fill();
-      context.strokeStyle = "#4f89ad";
-      context.lineWidth = 0.55;
-      context.stroke();
-
-      context.beginPath();
-      path(geoGraticule10());
-      context.strokeStyle = "rgba(113,175,220,0.28)";
-      context.lineWidth = 0.55;
-      context.stroke();
-
-      if (layers.cone && stationPoint) {
-        context.beginPath();
-        path({ type: "Polygon", coordinates: [FOOTPRINT] });
-        context.fillStyle = "rgba(0,123,255,0.13)";
-        context.fill();
-        context.strokeStyle = "rgba(90,162,255,0.62)";
-        context.lineWidth = 0.8;
-        context.setLineDash([3, 4]);
-        context.stroke();
-        context.setLineDash([]);
-      }
-
-      if (layers.track) {
-        context.beginPath();
-        path({ type: "LineString", coordinates: unwrapTrack(time) });
-        context.strokeStyle = "#e0533f";
-        context.lineWidth = 1.4;
-        context.stroke();
-      }
-
-      const shade = context.createRadialGradient(
-        cx - radius * 0.42,
-        cy - radius * 0.5,
-        radius * 0.05,
-        cx,
-        cy,
-        radius * 1.04,
-      );
-      shade.addColorStop(0, "rgba(214,238,255,0.1)");
-      shade.addColorStop(0.5, "rgba(0,0,0,0)");
-      shade.addColorStop(1, "rgba(0,0,0,0.46)");
-      context.fillStyle = shade;
-      context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-      context.restore();
-
-      context.beginPath();
-      context.arc(cx, cy, radius, 0, Math.PI * 2);
-      context.strokeStyle = "rgba(122,174,224,0.34)";
-      context.lineWidth = 0.8;
-      context.stroke();
-
-      if (stationPoint) {
-        const pulse = 5 + ((time * 1.9) % 9);
-        context.beginPath();
-        context.arc(stationPoint[0], stationPoint[1], pulse, 0, Math.PI * 2);
-        context.strokeStyle = "rgba(0,123,255,0.34)";
-        context.lineWidth = 1;
-        context.stroke();
-        context.beginPath();
-        context.arc(stationPoint[0], stationPoint[1], 3.2, 0, Math.PI * 2);
-        context.fillStyle = "#56a2ff";
-        context.fill();
-        context.strokeStyle = "#d8ecff";
-        context.lineWidth = 1;
-        context.stroke();
-
-        if (satellitePoint && inPass) {
-          context.beginPath();
-          context.setLineDash([3, 5]);
-          context.moveTo(stationPoint[0], stationPoint[1]);
-          context.lineTo(satellitePoint[0], satellitePoint[1]);
-          context.strokeStyle = "rgba(224,83,63,0.62)";
-          context.lineWidth = 1;
-          context.stroke();
-          context.setLineDash([]);
-        }
-
-        if (layers.labels) {
-          context.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
-          context.fillStyle = "#b6c9dc";
-          context.fillText(copy.station, stationPoint[0] + 8, stationPoint[1] - 8);
-        }
-      }
-
-      if (satellitePoint) {
-        context.beginPath();
-        context.arc(satellitePoint[0], satellitePoint[1], 8, 0, Math.PI * 2);
-        context.fillStyle = "rgba(224,83,63,0.18)";
-        context.fill();
-        context.beginPath();
-        context.arc(satellitePoint[0], satellitePoint[1], 3.4, 0, Math.PI * 2);
-        context.fillStyle = "#ff7a64";
-        context.fill();
-        context.strokeStyle = "#ffe2da";
-        context.lineWidth = 1;
-        context.stroke();
-
-        if (layers.labels) {
-          context.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
-          context.fillStyle = "#ffd9d2";
-          context.fillText(copy.satellite, satellitePoint[0] + 8, satellitePoint[1] - 8);
-        }
-      }
-
-      context.font = "9px ui-monospace, SFMono-Regular, Menlo, monospace";
-      context.fillStyle = "rgba(145,176,205,0.7)";
-      context.fillText("N", cx - 3, cy - radius + 14);
-    }
-
-    draw();
-    const observer = new ResizeObserver(draw);
+    const canvas = earth.current!;
+    const observer = new ResizeObserver(() => setSize((n) => n + 1));
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [time, layers, sat, inPass, copy]);
+  }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() =>
+      setView(paintEarth(earth.current!, camera, texture)),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [camera, texture, size]);
 
-  const timelineStyle = { "--value": `${(time / (DAY - 1)) * 100}%` } as CSSProperties;
+  useEffect(() => {
+    if (view) renderScene(overlay.current!, view, time, layers, fleet, copy);
+  }, [view, time, layers, fleet, copy]);
+  useEffect(() => {
+    if (!playing) return;
+    let last = performance.now(),
+      frame = 0;
+    function tick(now: number) {
+      const delta = (now - last) / 1000;
+      if (delta >= 1 / 30) {
+        setTime((t) => (t + (Math.min(delta, 0.25) * speed) / 60) % DAY);
+        last = now;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, speed]);
 
+  function seek(t: number) {
+    setPlaying(false);
+    setTime(t);
+  }
+  function zoom(step: number) {
+    setCamera((c) => ({
+      ...c,
+      zoom: Math.max(0.7, Math.min(2, c.zoom + step)),
+    }));
+  }
   return (
-    <div className="console" role="group" aria-label="STKCraft illustrative workspace">
+    <div className="console" role="group" aria-label={copy.windowTitle}>
       <div className="console__bar">
-        <span className="console__brand">
-          STKCRAFT <span>/ {copy.windowTitle.split(" / ").slice(1).join(" / ")}</span>
-        </span>
-        <span className="console__tag">{copy.tag}</span>
-        <span className="console__tabs">
-          <b>{copy.scenarioTab}</b>
-          <span>{copy.commandTab}</span>
-        </span>
+        <strong>{copy.windowTitle}</strong>
+        <span>{copy.illustrative}</span>
       </div>
-
       <div className="console__body">
-        <aside className="console__left">
-          <p className="console__label">{copy.scenario}</p>
-          <ul className="tree">
-            <li className="is-active">
-              <span className="dot dot--sat" />
-              <span>{copy.satellite}<small>{copy.satelliteMeta}</small></span>
-            </li>
-            <li>
-              <span className="dot dot--station" />
-              <span>{copy.station}<small>{copy.stationMeta}</small></span>
-            </li>
-            <li>
-              <span className="dot dot--target" />
-              <span>{copy.target}<small>{copy.targetMeta}</small></span>
-            </li>
-          </ul>
-
-          <p className="console__label">{copy.layers}</p>
-          <div className="layer-list">
-            {(["track", "cone", "labels"] as const).map((layer) => (
+        <div className="console__stage">
+          <canvas ref={earth} aria-hidden="true" />
+          <canvas
+            ref={overlay}
+            role="img"
+            aria-label={copy.stageLabel}
+            title={copy.drag}
+            tabIndex={0}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              drag.current = { x: e.clientX, y: e.clientY, camera };
+            }}
+            onPointerMove={(e) => {
+              const d = drag.current;
+              if (!d) return;
+              const scale = 68 / (view?.r ?? 200);
+              setCamera({
+                ...d.camera,
+                lon: d.camera.lon - (e.clientX - d.x) * scale,
+                lat: clamp(d.camera.lat + (e.clientY - d.y) * scale, 85),
+              });
+            }}
+            onLostPointerCapture={() => {
+              drag.current = null;
+            }}
+            onKeyDown={(e) => {
+              if (!e.key.startsWith("Arrow")) return;
+              e.preventDefault();
+              setCamera({
+                ...camera,
+                lon:
+                  camera.lon +
+                  (e.key === "ArrowLeft" ? -8 : e.key === "ArrowRight" ? 8 : 0),
+                lat: clamp(
+                  camera.lat +
+                    (e.key === "ArrowUp" ? 8 : e.key === "ArrowDown" ? -8 : 0),
+                  85,
+                ),
+              });
+            }}
+          />
+          <div className="readout">
+            <span>ISS &nbsp; / &nbsp; {copy.satelliteMeta}</span>
+            <b>{formatMinutes(time, true)} UTC</b>
+            <span>
+              {(sat.lat * DEG).toFixed(2)}° &nbsp; {(sat.lon * DEG).toFixed(2)}°
+            </span>
+          </div>
+          <div className="camera">
+            <button aria-label={copy.zoomIn} onClick={() => zoom(0.2)}>
+              +
+            </button>
+            <button aria-label={copy.zoomOut} onClick={() => zoom(-0.2)}>
+              −
+            </button>
+            <button
+              aria-label={copy.reset}
+              title={copy.reset}
+              onClick={() => setCamera(home)}
+            >
+              ⌖
+            </button>
+          </div>
+          <div className="fleet-count" hidden={!layers.fleet}>
+            {copy.visible} &nbsp;{" "}
+            <b>
+              {fleet.filter((s) => s.visible).length} / {fleet.length}
+            </b>
+          </div>
+          <small className="earth-credit">NASA / NOAA · VIIRS</small>
+        </div>
+        <div className="layer-list">
+          {(["fleet", "track", "cone", "labels"] as const).map((key) => (
+            <button
+              className="layer"
+              key={key}
+              aria-pressed={layers[key]}
+              onClick={() => setLayers({ ...layers, [key]: !layers[key] })}
+            >
+              <i />
+              {
+                {
+                  fleet: copy.fleet,
+                  track: copy.groundTrack,
+                  cone: copy.footprint,
+                  labels: copy.labels,
+                }[key]
+              }
+            </button>
+          ))}
+        </div>
+        <aside className="telemetry">
+          <header>
+            <strong>
+              {copy.station} <small> / ISS</small>
+            </strong>
+            <span className={elevation >= 10 ? "linked" : ""}>
+              {elevation >= 10 ? copy.inPass : copy.outside}
+            </span>
+          </header>
+          <div className="metrics">
+            <div>
+              {copy.elevation}
+              <b>{elevation.toFixed(1)}°</b>
+            </div>
+            <div>
+              {copy.range}
+              <b>{Math.round(distanceFor(sat)).toLocaleString("en-US")} km</b>
+            </div>
+          </div>
+          <header>
+            <span>{!active && next ? copy.nextPass : copy.peak}</span>
+            <b>{selected.max.toFixed(1)}°</b>
+          </header>
+          <svg viewBox="0 0 200 64" role="img" aria-label={copy.peak}>
+            <path
+              d="M0 4H200 M0 30H200 M0 55.5H200"
+              fill="none"
+              stroke="#354b61"
+              strokeDasharray="2 3"
+            />
+            <polygon points={`0,55.5 ${graph} 200,55.5`} fill="#007bff38" />
+            <polyline
+              points={graph}
+              fill="none"
+              stroke="#55afff"
+              strokeWidth="1.6"
+            />
+            {active && (
+              <circle
+                cx={(200 * (time - active.start)) / (active.end - active.start)}
+                cy={62 - elevation * 0.65}
+                r="3"
+                fill="#fff"
+              />
+            )}
+          </svg>
+          <header>
+            <span>{formatMinutes(selected.start, true)}</span>
+            <span>10°</span>
+            <span>{formatMinutes(selected.end, true)}</span>
+          </header>
+          <h4>{copy.accessWindows} · UTC</h4>
+          <div className="windows">
+            {WINDOWS.map((p, i) => (
               <button
-                className="layer"
-                key={layer}
-                type="button"
-                aria-pressed={layers[layer]}
-                onClick={() => setLayers((current) => ({ ...current, [layer]: !current[layer] }))}
+                key={i}
+                aria-pressed={active === p}
+                onClick={() => {
+                  seek(p.peak);
+                  setCamera(home);
+                }}
               >
-                <span>{layer === "track" ? copy.groundTrack : layer === "cone" ? copy.accessCone : copy.labels}</span>
-                <i aria-hidden="true" />
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {formatMinutes(p.start)}–{formatMinutes(p.end)}
+                <i>
+                  <em style={{ width: (p.max / 90) * 100 + "%" }} />
+                </i>
+                <b>{p.max.toFixed(1)}°</b>
               </button>
             ))}
           </div>
         </aside>
-
-        <div className="console__stage">
-          <canvas
-            ref={canvasRef}
-            className="console__canvas"
-            role="img"
-            aria-label={copy.stageLabel}
-          />
-          <div className="console__hud">
-            <span className="mono">UTC <b>{formatMinutes(time, true)}</b></span>
-            <span className="mono">{copy.illustrative}</span>
-          </div>
-          <div className="console__legend">
-            <span><i className="key key--orbit" />{copy.orbit}</span>
-            <span><i className="key key--station" />{copy.stationKey}</span>
-            <span><i className="key key--pass" />{copy.accessKey}</span>
-          </div>
-        </div>
-
-        <aside className="console__right">
-          <p className="console__label">{copy.accessWindows}</p>
-          <ol className="windows">
-            {WINDOWS.map((window, index) => (
-              <li key={`${window.start}-${window.end}`}>
-                <button
-                  type="button"
-                  className={activeWindow === window ? "is-active" : undefined}
-                  onClick={() => {
-                    setPlaying(false);
-                    setTime(window.start);
-                  }}
-                >
-                  <span className="mono">{copy.windowLabel} {String(index + 1).padStart(2, "0")}</span>
-                  <b>{formatMinutes(window.start)}–{formatMinutes(window.end)}</b>
-                  <span className="mono">{Math.round(window.end - window.start + 1)} {copy.duration}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-
-          <div className="console__stat">
-            <span className="mono">{copy.status}</span>
-            <strong className={inPass ? "is-pass" : undefined}>{inPass ? copy.inPass : copy.belowHorizon}</strong>
-          </div>
-          <div className="console__stat">
-            <span className="mono">{copy.elevation}</span>
-            <strong>{elevation.toFixed(1)}°</strong>
-          </div>
-          <div className="console__stat">
-            <span className="mono">{copy.range}</span>
-            <strong>{Math.round(distance).toLocaleString("en-US")} km</strong>
-          </div>
-          <div className="console__next">
-            <span className="mono">{copy.nextPass}</span>
-            <strong>
-              {nextWindow
-                ? `${formatMinutes(nextWindow.start)}–${formatMinutes(nextWindow.end)}${nextIsTomorrow ? " +1d" : ""}`
-                : "—"}
-            </strong>
-          </div>
-        </aside>
       </div>
-
       <div className="console__timeline">
         <button
           className="play"
@@ -492,22 +675,31 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
         >
           <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
         </button>
+        <button
+          className="rate"
+          aria-label={copy.speed + " " + speed + "×"}
+          onClick={() =>
+            setSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.length])
+          }
+        >
+          {speed}×
+        </button>
         <span className="mono console__clock">{formatMinutes(time, true)}</span>
         <div className="scrub">
           <input
             id="timeline"
             type="range"
             min="0"
-            max={DAY - 1}
-            step="1"
-            value={Math.round(time)}
+            max={DAY - 0.001}
+            step="any"
+            value={time}
             onChange={(event) => {
               setPlaying(false);
               setTime(Number(event.target.value));
             }}
             aria-label={copy.timeLabel}
             aria-valuetext={`${formatMinutes(time, true)} UTC`}
-            style={timelineStyle}
+            style={{ "--value": (time / DAY) * 100 + "%" } as CSSProperties}
           />
           <div className="scrub__ticks" aria-hidden="true">
             {WINDOWS.map((window) => (
