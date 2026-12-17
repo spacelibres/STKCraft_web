@@ -26,7 +26,7 @@ export function Header({ lang, nav, header }: HeaderProps) {
 
   return (
     <header className="site-header">
-      <a className="site-header__brand" href={`${base}#top`} aria-label="STKCraft home">
+      <a className="site-header__brand" href={`${base}#top`} aria-label="STKCraft">
         <BrandMark compact />
         <span>STKCRAFT</span>
       </a>

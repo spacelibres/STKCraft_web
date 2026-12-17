@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — 開源空間任務分析",
+    "description": "STKCraft 是開源空間任務分析軟體。構建由衛星、地面站、感測器和目標組成的場景，推演軌道，精確回答誰能在何時看見誰，以及能看見多久。",
+    "ogTitle": "STKCraft — 知道天空何時開啟。",
+    "ogDescription": "開源空間任務分析。構建場景、推演軌道、讀出一條條可見時段。"
+  },
+  "nav": {
+    "craft": "產品",
+    "workspace": "工作臺",
+    "modules": "模組",
+    "family": "spacelibre",
+    "principles": "原則",
+    "status": "狀態",
+    "start": "開始",
+    "source": "GitHub",
+    "menu": "開啟選單",
+    "close": "關閉選單",
+    "primary": "主導航",
+    "sections": "章節",
+    "skip": "跳到正文"
+  },
+  "modules": {
+    "kicker": "模組 / 使用計算引擎",
+    "meta": "線上工作臺 · Rust 庫",
+    "title": "從時間到空間幾何。",
+    "lede": "在瀏覽器中開啟 GeoCalc，或使用獨立的幾何與時間模組構建應用。線上工作臺將兩個引擎整合在同一個檢視中。",
+    "open": "開啟 GeoCalc",
+    "source": "檢視原始碼",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "線上工作臺 + 幾何計算庫",
+        "description": "基於伺服器上的 SPICE 資料，在互動工作臺中探索太陽系幾何、狀態向量與事件搜尋，並使用時間轉換和 API 參考。",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "時間計算庫 · 已整合到 GeoCalc",
+        "description": "可複用的 Rust 時間模組，提供 UTC、TAI、TT、TDB/ET、GPS、UT1 與航天器時鐘工具。可在 GeoCalc 中使用時間工作流，也可將庫整合到自己的應用中。",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "選擇語言",
+    "languageShort": "中 / EN",
+    "themeLight": "切換到淺色主題",
+    "themeDark": "切換到深色主題",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "空間任務分析 · 開源",
+    "wordmark": "STKCRAFT",
+    "title": "知道天空何時開啟。",
+    "lede": "STKCraft 是開源空間任務分析軟體。構建由衛星、地面站、感測器和目標組成的場景，推演軌道，精確回答誰能在何時看見誰，以及能看見多久。",
+    "primary": "探索 STKCraft",
+    "secondary": "檢視原始碼",
+    "meta": "開源 · 純 Rust · 早期 Alpha · 無需訂閱",
+    "by": "spacelibre 旗下的開源空間任務分析專案。"
+  },
+  "craft": {
+    "kicker": "01 / 產品",
+    "meta": "任務分析 · 純 Rust",
+    "titleA": "把任務分析",
+    "titleB": "帶到陽光下。",
+    "lede": "STKCraft 是一個原生、可由 Agent 驅動的軌道分析工作臺。構建場景、推演軌道，然後回答真正重要的問題：誰能在何時看見誰，能看見多久？",
+    "cards": [
+      {
+        "index": "01",
+        "title": "每一圈軌道，都有交代。",
+        "body": "衛星、地面站、感測器和目標放在同一個場景裡，沿時間軸推演。讀出一條條可見時段，而不是只得到一個數字。"
+      },
+      {
+        "index": "02",
+        "title": "先正確，再可信。",
+        "body": "SGP4 對照官方驗證向量，時間尺度對照 SOFA，可見性幾何對照可手算的案例。無法驗證的值，只會返回錯誤，不會給出猜測。"
+      },
+      {
+        "index": "03",
+        "title": "是引擎，不是孤島。",
+        "body": "每一個使用者動作都是一條命令。選單、CLI、JSON 控制通道和 MCP 伺服器呼叫同一套命令，Agent 能做人能做的一切。"
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / 任務工作臺",
+    "meta": "一個場景 · 一條時間軸",
+    "title": "看得見的任務。",
+    "lede": "場景、軌道和答案在同一個工作臺裡。拖動一天的時間軸，看幾何關係如何變化，讀出一條條過境視窗，而不是只得到一個數字。",
+    "annotations": [
+      {
+        "label": "軌道與地面軌跡",
+        "body": "拖動地球切換視角。實線表示國際空間站的軌道，虛線表示它在地表的投影。"
+      },
+      {
+        "label": "過站回放",
+        "body": "點選任一過站視窗，跳到仰角最高的時刻。點選播放，觀察仰角和站星距離如何變化。"
+      },
+      {
+        "label": "模擬衛星星座",
+        "body": "在 576 顆模擬低軌衛星中，本站觀測仰角達到 10° 的衛星會以綠色連線標出。"
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCRAFT / 本地過站",
+      "station": "地面站",
+      "ip": "IP 估算",
+      "locating": "正在定位地面站…",
+      "unavailable": "未能透過 IP 定位，請輸入經緯度。",
+      "latitude": "緯度",
+      "longitude": "經度",
+      "apply": "設定地面站",
+      "cancel": "取消",
+      "tag": "早期 Alpha",
+      "scenarioTab": "場景",
+      "fleet": "模擬低軌星座",
+      "visible": "可見衛星",
+      "peak": "峰值仰角",
+      "drag": "拖動旋轉地球",
+      "speed": "播放速度",
+      "outside": "低於門限",
+      "zoomIn": "放大",
+      "zoomOut": "縮小",
+      "footprint": "地面站可視區",
+      "scenario": "場景",
+      "layers": "圖層",
+      "groundTrack": "星下點軌跡",
+      "accessCone": "訪問錐",
+      "labels": "標籤",
+      "satellite": "ISS",
+      "satelliteMeta": "近地軌道 · 420 km",
+      "accessWindows": "可見時段",
+      "status": "狀態",
+      "elevation": "仰角",
+      "range": "距離",
+      "inPass": "過境中",
+      "belowHorizon": "地平線下",
+      "nextPass": "下一次過境",
+      "illustrative": "示意軌道 · 非 SGP4 輸出",
+      "orbit": "軌道",
+      "stationKey": "地面站",
+      "accessKey": "訪問",
+      "utc": "UTC",
+      "day": "24 小時",
+      "play": "播放場景",
+      "pause": "暫停場景",
+      "timeLabel": "UTC 時間",
+      "windowLabel": "第",
+      "duration": "分鐘",
+      "noWindows": "這一天沒有可見時段",
+      "stageLabel": "示意性的正射投影地球，顯示 ISS 星下點軌跡、本地地面站和可見性幾何。",
+      "reset": "重置"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "開源 · 共享知識",
+    "title": "讓空間探索屬於每一個人。",
+    "lede": "STKCraft 是 spacelibre 旗下的開源專案。我們構建易於使用的空間任務分析工具，公開程式碼、方法與驗證依據。",
+    "featuredNote": "spacelibre 開源專案",
+    "featuredName": "STKCraft",
+    "featuredCategory": "空間任務分析 · 幾何計算 · 時間系統",
+    "featuredStatus": "開源協作",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "開放協作"
+      }
+    ],
+    "seeAll": "探索 spacelibre",
+    "note": "訪問組織主頁、參與原始碼貢獻，或使用獨立的幾何與時間模組。"
+  },
+  "principles": {
+    "kicker": "04 / 原則",
+    "meta": "每一款 Craft 共享",
+    "titleA": "同樣的規則。",
+    "titleB": "另一片天空。",
+    "lede": "以開放的方法、可複驗的依據和易於使用的工具作為共同標準。",
+    "items": [
+      {
+        "index": "01",
+        "title": "開源",
+        "body": "MIT 或 Apache-2.0。讀它、分叉它、在它之上構建。原始碼就是產品，不是預覽。"
+      },
+      {
+        "index": "02",
+        "title": "先正確，再可信",
+        "body": "每一個數值層背後都有一條公開參考。無法驗證時，答案是一個錯誤，而不是一個猜測。"
+      },
+      {
+        "index": "03",
+        "title": "原生，不是套殼",
+        "body": "純 Rust 編譯成真正的桌面應用。沒有 Electron，沒有 Web View，視窗裡沒有另一個瀏覽器。"
+      },
+      {
+        "index": "04",
+        "title": "Agent 原生",
+        "body": "每一個使用者動作都是一條命令。CLI、JSON 控制通道和 MCP 伺服器，與人到達同一個引擎。"
+      },
+      {
+        "index": "05",
+        "title": "你的場景，你的機器",
+        "body": "檔案留在本地。沒有遙測，沒有許可證伺服器，沒有把你和工作隔開的雲端往返。"
+      },
+      {
+        "index": "06",
+        "title": "無處不在",
+        "body": "macOS、Windows、Linux、FreeBSD，以及透過 WebAssembly 執行的瀏覽器版本——一套 Rust 程式碼，沒有二等平臺。"
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / 狀態",
+    "meta": "早期 Alpha · 持續開發",
+    "titleA": "公開構建，",
+    "titleB": "用證據交付。",
+    "lede": "STKCraft 仍處於早期，這一頁不會隱瞞這一點。已經存在的部分，都對著公開參考驗證過；尚不存在的部分，寫在路線圖上。",
+    "shippedTitle": "已交付",
+    "nextTitle": "進行中",
+    "shipped": [
+      "型別化的時間尺度、閏秒與兩部分儒略日",
+      "SGP4 / SDP4 推演，對照 AIAA 驗證向量",
+      "參考系與旋轉，對照 SOFA 檢查",
+      "衛星到地面站的可見性幾何",
+      "場景文件、命令登錄檔與 CLI",
+      "3D 視口與原生視窗",
+      "來自已驗證星曆的行星、衛星與月球",
+      "MCP 伺服器、技能與模型介面",
+      "感測器、目標與可見時段",
+      "CCSDS 與 NAIF 語料庫，離線可檢索"
+    ],
+    "next": [
+      "在地球上繪製目標區域",
+      "讓最新命令進入視窗介面",
+      "網格或多邊形覆蓋分析",
+      "多衛星場景的時間軸",
+      "擴充套件商店與團隊場景"
+    ],
+    "calloutTitle": "安裝包尚未釋出。原始碼已經公開。",
+    "calloutBody": "今天就可以從原始碼構建 STKCraft，閱讀路線圖，或在 GitHub 上關注版本釋出。第一批安裝包會出現在那裡。",
+    "calloutLink": "閱讀原始碼",
+    "releasesLink": "關注版本釋出",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "純 Rust",
+      "無遙測",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / 開始",
+    "meta": "開源 · 免費",
+    "titleA": "加入我們，",
+    "titleB": "一起開發。",
+    "lede": "訪問原始碼、關注開發進展，與 spacelibre 社群一起參與開源協作。",
+    "github": "在 GitHub 上加星",
+    "discord": "加入 GitHub Discussions",
+    "source": "閱讀原始碼",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "早期 Alpha。介面仍會有未完成之處。路線圖會告訴你接下來是什麼。"
+  },
+  "footer": {
+    "blurb": "spacelibre 旗下的開源空間任務分析專案，基於 Rust 構建，公開原始碼並歡迎貢獻。",
+    "columns": [
+      {
+        "title": "產品",
+        "links": [
+          {
+            "label": "它是什麼",
+            "href": "#craft"
+          },
+          {
+            "label": "工作臺",
+            "href": "#workspace"
+          },
+          {
+            "label": "開啟 GeoCalc",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "GeoCalc 原始碼",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "時間模組",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "原則",
+            "href": "#principles"
+          },
+          {
+            "label": "狀態",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "開源專案",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Visual identity",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "資源",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "版本釋出",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "路線圖",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "社群",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft 貢獻者",
+    "license": "MIT / Apache-2.0",
+    "free": "免費且開源",
+    "trademark": "STKCraft 是 spacelibre 旗下開源專案。專案程式碼與第三方素材分別遵循各自許可。"
+  }
+}

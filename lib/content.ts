@@ -1,3 +1,22 @@
+import type languages from "./languages.json";
+import zhTW from "./locales/zh-TW.json";
+import ko from "./locales/ko.json";
+import es from "./locales/es.json";
+import de from "./locales/de.json";
+import it from "./locales/it.json";
+import pt from "./locales/pt.json";
+import ru from "./locales/ru.json";
+import ar from "./locales/ar.json";
+import fa from "./locales/fa.json";
+import he from "./locales/he.json";
+import hi from "./locales/hi.json";
+import id from "./locales/id.json";
+import nl from "./locales/nl.json";
+import pl from "./locales/pl.json";
+import th from "./locales/th.json";
+import tr from "./locales/tr.json";
+import uk from "./locales/uk.json";
+import vi from "./locales/vi.json";
 import { ja } from "./locales/ja";
 import { fr } from "./locales/fr";
 export const en = {
@@ -617,9 +636,10 @@ export const zh: SiteContent = {
   },
 };
 
-export type Lang = "en" | "zh" | "ja" | "fr";
+export type Lang = keyof typeof languages;
 
 export const content: Record<Lang, SiteContent> = {
   en: en as unknown as SiteContent,
   zh, ja, fr,
+  "zh-TW": zhTW, ko, es, de, it, pt, ru, ar, fa, he, hi, id, nl, pl, th, tr, uk, vi,
 };

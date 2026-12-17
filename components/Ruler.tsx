@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const TICKS = Array.from({ length: 101 }, (_, index) => index);
 
-export function Ruler() {
+export function Ruler({label}:{label:string}) {
   const railRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -84,7 +84,7 @@ export function Ruler() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={0}
-      aria-label="Page position"
+      aria-label={label}
     >
       <div className="ruler__veil" aria-hidden="true" />
       <div className="ruler__scale" ref={scaleRef} style={{ height: scaleSpan }}>

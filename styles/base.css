@@ -110,22 +110,22 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 }
 a.button, a.tool-button, a.github-button { text-decoration: none; }
 
-html[lang="zh-CN"] {
+html:lang(zh) {
   --font-body: var(--font-cjk);
   --font-display: var(--font-cjk);
 }
-html[lang="zh-CN"] .hero__wordmark {
+html:lang(zh) .hero__wordmark {
   font-family: var(--font-archivo), Archivo, system-ui, sans-serif;
   letter-spacing: -.055em;
 }
-html[lang="zh-CN"] h1,
-html[lang="zh-CN"] h2,
-html[lang="zh-CN"] h3 {
+html:lang(zh) h1,
+html:lang(zh) h2,
+html:lang(zh) h3 {
   letter-spacing: -.025em;
   line-height: 1.18;
 }
-html[lang="zh-CN"] h2 { font-size: clamp(2.1rem, 4.5vw, 4rem); }
-html[lang="zh-CN"] .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.7rem); }
-html[lang="zh-CN"] .start-inner h2 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); }
-html[lang="zh-CN"] .serif { font-style: normal; color: var(--accent); }
-html[lang="zh-CN"] .mono { letter-spacing: .06em; }
+html:lang(zh) h2 { font-size: clamp(2.1rem, 4.5vw, 4rem); }
+html:lang(zh) .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.7rem); }
+html:lang(zh) .start-inner h2 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); }
+html:lang(zh) .serif { font-style: normal; color: var(--accent); }
+html:lang(zh) .mono { letter-spacing: .06em; }

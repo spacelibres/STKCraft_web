@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — Analyse van ruimtemissies · Open-source",
+    "description": "STKCraft is opensourcesoftware voor de analyse van ruimtemissies. Maak een scenario met satellieten, grondstations, sensoren en doelen. Bereken de banen en zie precies welke objecten elkaar kunnen zien, wanneer en hoelang.",
+    "ogTitle": "STKCraft — Zie elke passage aankomen.",
+    "ogDescription": "STKCraft is opensourcesoftware voor de analyse van ruimtemissies. Maak een scenario met satellieten, grondstations, sensoren en doelen. Bereken de banen en zie precies welke objecten elkaar kunnen zien, wanneer en hoelang."
+  },
+  "nav": {
+    "craft": "Het project",
+    "workspace": "Werkruimte",
+    "modules": "Modules",
+    "family": "spacelibre",
+    "principles": "Uitgangspunten",
+    "status": "Status",
+    "start": "Aan de slag",
+    "source": "GitHub",
+    "menu": "Menu openen",
+    "close": "Menu sluiten",
+    "primary": "Primair",
+    "sections": "Secties",
+    "skip": "Ga naar de inhoud"
+  },
+  "modules": {
+    "kicker": "Modules",
+    "meta": "GeoCalc · Rust",
+    "title": "Van tijd tot geometrie.",
+    "lede": "Gebruik GeoCalc online om tijd en geometrie te berekenen, of integreer de twee bibliotheken in uw software.",
+    "open": "GeoCalc openen",
+    "source": "Broncode",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "Online werkruimte + geometriebibliotheek",
+        "description": "Ontdek de geometrie van het zonnestelsel, toestandsvectoren en zoekopdrachten naar gebeurtenissen in een interactieve werkruimte, mogelijk gemaakt door lokale SPICE-kernels. Inclusief tijdconversie en een API-referentie.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "Tijdbibliotheek · Geïntegreerd in GeoCalc",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · Converteer tijdschalen en klokgegevens van ruimtevaartuigen rechtstreeks in de applicatie of integreer de bibliotheek in uw software.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "Taal",
+    "languageShort": "NL",
+    "themeLight": "Schakel over naar het lichtthema",
+    "themeDark": "Schakel over naar een donker thema",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "Analyse van ruimtemissies · Open-source",
+    "wordmark": "STKCRAFT",
+    "title": "Zie elke passage aankomen.",
+    "lede": "STKCraft is opensourcesoftware voor de analyse van ruimtemissies. Maak een scenario met satellieten, grondstations, sensoren en doelen. Bereken de banen en zie precies welke objecten elkaar kunnen zien, wanneer en hoelang.",
+    "primary": "Ontdek STKCraft",
+    "secondary": "Broncode",
+    "meta": "Rust · Vroege alpha · Geen abonnement",
+    "by": "spacelibre · Een opensourceproject"
+  },
+  "craft": {
+    "kicker": "01 / Het project",
+    "meta": "Analyse van ruimtemissies · Rust",
+    "titleA": "Analyse van ruimtemissies ·",
+    "titleB": "Open-source",
+    "lede": "Simuleer satellietbanen om te zien welke doelen zichtbaar zijn voor elk grondstation, wanneer en voor hoe lang. U kunt ook een AI-agent gebruiken om de applicatie te besturen.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Satellietpassen",
+        "body": "Combineer satellieten, grondstations, sensoren en doelen in één simulatie. Bereken het begin en einde van elk contact."
+      },
+      {
+        "index": "02",
+        "title": "Geverifieerde berekeningen",
+        "body": "SGP4 · SOFA — We vergelijken orbitale berekeningen en tijdconversies met gepubliceerde referentiegegevens en controleren de zichtbaarheid met behulp van voorbeelden die met de hand kunnen worden berekend."
+      },
+      {
+        "index": "03",
+        "title": "Eén interface voor alle opdrachten",
+        "body": "Elke actie is een bevel. De menu's, CLI, JSON-controlekanaal en MCP-server verzenden dezelfde ID's, zodat een agent alles kan doen wat een persoon ook kan."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / Missiewerkruimte",
+    "meta": "Eén scenario · Eén tijdlijn",
+    "title": "Verken de simulatie",
+    "lede": "Verplaats de tijdschuifregelaar om te zien hoe de positie van de satelliet verandert. Selecteer een tijdsinterval om de maximale elevatiehoek boven de horizon te bekijken.",
+    "annotations": [
+      {
+        "label": "Baan · Grondspoor",
+        "body": "Sleep om de aarde te draaien. De ononderbroken lijn volgt de baan van het ISS en de stippellijn volgt zijn pad op aarde."
+      },
+      {
+        "label": "Herhaling doorgeven",
+        "body": "Kies een pas om naar de top te springen. Druk op play om het veranderende bereik en de hoogte te volgen."
+      },
+      {
+        "label": "Gesimuleerde LEO-constellatie",
+        "body": "Groene links markeren satellieten in een 576-satellietmodel op minimaal 10° boven de lokale horizon."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCRAFT / Lokale passages",
+      "station": "Grondstation",
+      "ip": "Geschat via IP",
+      "locating": "Station lokaliseren…",
+      "unavailable": "IP-locatie niet beschikbaar. Voer coördinaten in.",
+      "latitude": "Breedtegraad",
+      "longitude": "Lengtegraad",
+      "apply": "Station instellen",
+      "cancel": "Annuleer",
+      "tag": "Vroege alfa",
+      "scenarioTab": "Scenario",
+      "fleet": "Gesimuleerde LEO-constellatie",
+      "visible": "Zichtbare satellieten",
+      "peak": "Maximale elevatie",
+      "drag": "Sleep om te roteren",
+      "speed": "Afspeelsnelheid",
+      "outside": "Onder de minimale elevatie",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Uitzoomen",
+      "footprint": "Bereik van het grondstation",
+      "scenario": "Scenario",
+      "layers": "Lagen",
+      "groundTrack": "Grondspoor",
+      "accessCone": "Toegang kegel",
+      "labels": "Etiketten",
+      "satellite": "ISS",
+      "satelliteMeta": "LEEUW · 420 km",
+      "accessWindows": "Zichtvensters",
+      "status": "Status",
+      "elevation": "Elevatie",
+      "range": "Afstand",
+      "inPass": "Passage bezig",
+      "belowHorizon": "Onder de horizon",
+      "nextPass": "Volgende passage",
+      "illustrative": "Voorbeeldbaan · Zonder SGP4",
+      "orbit": "Baan",
+      "stationKey": "Station",
+      "accessKey": "Toegang",
+      "utc": "UTC",
+      "day": "24 uur",
+      "play": "Scenario afspelen",
+      "pause": "Scenario pauzeren",
+      "timeLabel": "Tijd van de dag, UTC",
+      "windowLabel": "Pass",
+      "duration": "min",
+      "noWindows": "De satelliet is vandaag niet zichtbaar.",
+      "stageLabel": "Illustratieve orthografische wereldbol die het ISS-grondspoor, het lokale grondstation en de toegangsgeometrie toont.",
+      "reset": "Opnieuw instellen"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "Open source · Gedeelde kennis",
+    "title": "De ruimte is van iedereen.",
+    "lede": "We ontwikkelen open-source tools voor analyse van ruimtemissies en publiceren onze methoden, broncode en testresultaten.",
+    "featuredNote": "Open source-project",
+    "featuredName": "STKCraft",
+    "featuredCategory": "Analyse van ruimtemissies · Geometrie · Tijd",
+    "featuredStatus": "Open-source",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "Open samenwerking"
+      }
+    ],
+    "seeAll": "Ontdek onze organisatie",
+    "note": "Ontdek onze projecten, draag code bij of gebruik de onafhankelijke geometrie- en tijdbibliotheken."
+  },
+  "principles": {
+    "kicker": "04 / Principes",
+    "meta": "Open engineeringprincipes",
+    "titleA": "Onze principes",
+    "titleB": "voor softwareontwikkeling",
+    "lede": "Open methoden, reproduceerbaar bewijsmateriaal en toegankelijke hulpmiddelen begeleiden ons werk.",
+    "items": [
+      {
+        "index": "01",
+        "title": "Open-source",
+        "body": "MIT of Apache-2.0. Lees het, verwerk het, bouw erop voort. De bron is het product, geen voorbeeld."
+      },
+      {
+        "index": "02",
+        "title": "Geverifieerde berekeningen",
+        "body": "Een gepubliceerde referentie achter elke numerieke laag. Als een waarde niet kan worden geverifieerd, is het antwoord een fout en nooit een gok."
+      },
+      {
+        "index": "03",
+        "title": "Native applicaties",
+        "body": "De desktopapplicatie wordt rechtstreeks vanuit de broncode samengesteld zonder ingebouwde browser."
+      },
+      {
+        "index": "04",
+        "title": "Ondersteuning voor AI-agenten",
+        "body": "Elke gebruikersactie is een commando. De CLI, het JSON-controlekanaal en de MCP-server bereiken dezelfde engine als een persoon."
+      },
+      {
+        "index": "05",
+        "title": "Jouw scenario, jouw machine",
+        "body": "Lokale bestanden. Geen telemetrie, geen licentieserver, geen cloud-retour tussen u en uw werk."
+      },
+      {
+        "index": "06",
+        "title": "Overal",
+        "body": "macOS, Windows, Linux, FreeBSD en de browser via WebAssembly – één Rust-codebase, geen tweederangs platform."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / Status",
+    "meta": "Vroege alfa · Actieve ontwikkeling",
+    "titleA": "Ontwikkelingsstatus",
+    "titleB": "en testresultaten",
+    "lede": "Dit is een vroege versie. We testen bestaande functies aan de hand van gepubliceerde referentiegegevens en documenteren geplande functies in de projectroadmap.",
+    "shippedTitle": "Beschikbare functies",
+    "nextTitle": "In uitvoering",
+    "shipped": [
+      "Getypte tijdschalen, schrikkelseconden en tweedelige Juliaanse datums",
+      "SGP4 / SDP4 · AIAA — Baanberekeningen gecontroleerd aan de hand van referentiegegevens",
+      "SOFA — Coördinatiesystemen en rotaties gecontroleerd aan de hand van referentiewaarden",
+      "Zichtbaarheid van satellieten vanaf grondstations",
+      "Scenariodocument, opdrachtregister en CLI",
+      "3D-viewport en native venster",
+      "Efemeriden, planeten en manen uit geverifieerde kernels",
+      "MCP-server, vaardigheden en een modeloppervlak",
+      "Sensoren, doelen en contactintervallen",
+      "CCSDS- en NAIF-corpora, offline doorzoekbaar"
+    ],
+    "next": [
+      "Geef doelen op de wereldbol weer",
+      "De nieuwste opdrachten in het venster",
+      "Dekkingsanalyse over een raster of polygoon",
+      "Een tijdlijn voor multi-satellietscenario's",
+      "Extensiewinkel en teamscenario's"
+    ],
+    "calloutTitle": "Broncode is beschikbaar. Installateurs komen later.",
+    "calloutBody": "Bouw STKCraft vandaag nog vanuit de broncode, lees de roadmap of volg releases op GitHub. Daar verschijnen de eerste installatieprogramma's.",
+    "calloutLink": "Broncode",
+    "releasesLink": "Bekijk releases",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "Geen telemetrie",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / Aan de slag",
+    "meta": "Open source · Gratis",
+    "titleA": "Sluit je aan bij",
+    "titleB": "onze community",
+    "lede": "Verken de broncode, volg de ontwikkeling en draag bij aan het project.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "Broncode",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "Deze vroege versie is onvolledig. Zie de roadmap voor geplande functies."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — Gratis en open source software voor analyse van ruimtemissies.",
+    "columns": [
+      {
+        "title": "Het project",
+        "links": [
+          {
+            "label": "Wat het is",
+            "href": "#craft"
+          },
+          {
+            "label": "Werkruimte",
+            "href": "#workspace"
+          },
+          {
+            "label": "GeoCalc openen",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "GeoCalc-bron",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "Tijdmodule",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Principes",
+            "href": "#principles"
+          },
+          {
+            "label": "Status",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "Openstaande projecten",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Visuele identiteit",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "Hulpbronnen",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "Releases",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "Routekaart",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "Gemeenschap",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · Bijdragers",
+    "license": "MIT / Apache-2.0",
+    "free": "Gratis en open source",
+    "trademark": "De broncode en bronnen van derden zijn onderworpen aan hun respectievelijke licenties."
+  }
+}

@@ -1,3 +1,4 @@
+import languages from "@/lib/languages.json";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -14,14 +15,6 @@ export const metadata: Metadata = {
   creator: "spacelibre",
   publisher: "spacelibre",
   other: { license: "MIT OR Apache-2.0" },
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/",
-      "zh-CN": "/zh/", ja: "/ja/", fr: "/fr/",
-      "x-default": "/",
-    },
-  },
   openGraph: {
     type: "website",
     siteName: "STKCraft",
@@ -69,9 +62,10 @@ const themeScript = `
     var stored = localStorage.getItem('stk-theme');
     var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
-    document.documentElement.lang = ({zh:'zh-CN',ja:'ja',fr:'fr'})[location.pathname.split('/')[1]] || 'en';
-    if (location.pathname === '/zh' || location.pathname.indexOf('/zh/') === 0) {
-      document.documentElement.lang = 'zh-CN';
+    var locale = ${JSON.stringify(Object.fromEntries(Object.entries(languages).map(([code,{tag,dir}])=>[code,[tag,dir]])))}[location.pathname.split('/')[1]];
+    if(Array.isArray(locale)){
+      document.documentElement.lang=locale[0];
+      document.documentElement.dir=locale[1];
     }
   } catch (_) {}
 })();

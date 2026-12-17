@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — Análise de missão espacial · Código aberto",
+    "description": "O STKCraft é uma ferramenta de código aberto para análise de missões espaciais. Crie um cenário com satélites, estações terrestres, sensores e alvos. Propague as órbitas e veja com precisão quais objetos têm visibilidade entre si, quando e por quanto tempo.",
+    "ogTitle": "STKCraft — Antecipe cada passagem.",
+    "ogDescription": "O STKCraft é uma ferramenta de código aberto para análise de missões espaciais. Crie um cenário com satélites, estações terrestres, sensores e alvos. Propague as órbitas e veja com precisão quais objetos têm visibilidade entre si, quando e por quanto tempo."
+  },
+  "nav": {
+    "craft": "O projeto",
+    "workspace": "Área de trabalho",
+    "modules": "Módulos",
+    "family": "spacelibre",
+    "principles": "Princípios",
+    "status": "Estado",
+    "start": "Começar",
+    "source": "GitHub",
+    "menu": "Abrir menu",
+    "close": "Fechar menu",
+    "primary": "Primário",
+    "sections": "Seções",
+    "skip": "Pular para o conteúdo"
+  },
+  "modules": {
+    "kicker": "Módulos",
+    "meta": "GeoCalc · Rust",
+    "title": "Do tempo à geometria.",
+    "lede": "Use o GeoCalc online para calcular tempo e geometria ou integre as duas bibliotecas ao seu software.",
+    "open": "Abra o GeoCalc",
+    "source": "Código fonte",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "Espaço de trabalho online + biblioteca de geometria",
+        "description": "Explore a geometria do sistema solar, vetores de estado e pesquisas de eventos em um espaço de trabalho interativo alimentado por kernels SPICE locais. Inclui conversão de tempo e uma referência de API.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "Biblioteca de tempo · Integrada no GeoCalc",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · Converta escalas de tempo e leituras de relógios de naves espaciais diretamente no aplicativo ou integre a biblioteca ao seu software.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "Idioma",
+    "languageShort": "PT",
+    "themeLight": "Mudar para tema claro",
+    "themeDark": "Mudar para tema escuro",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "Análise de missão espacial · Código aberto",
+    "wordmark": "STKCRAFT",
+    "title": "Antecipe cada passagem.",
+    "lede": "O STKCraft é uma ferramenta de código aberto para análise de missões espaciais. Crie um cenário com satélites, estações terrestres, sensores e alvos. Propague as órbitas e veja com precisão quais objetos têm visibilidade entre si, quando e por quanto tempo.",
+    "primary": "Explore o STKCraft",
+    "secondary": "Código fonte",
+    "meta": "Rust · Alfa inicial · Sem assinatura",
+    "by": "spacelibre · Um projeto de código aberto"
+  },
+  "craft": {
+    "kicker": "01 / O projeto",
+    "meta": "Análise de missão espacial · Rust",
+    "titleA": "Análise de missão espacial ·",
+    "titleB": "Código aberto",
+    "lede": "Simule órbitas de satélite para ver quais alvos estão visíveis para cada estação terrestre, quando e por quanto tempo. Você também pode usar um agente de IA para controlar o aplicativo.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Passes de satélite",
+        "body": "Combine satélites, estações terrestres, sensores e alvos em uma simulação. Calcule o início e o fim de cada contato."
+      },
+      {
+        "index": "02",
+        "title": "Cálculos verificados",
+        "body": "SGP4 · SOFA — Comparamos cálculos orbitais e conversões de tempo com dados de referência publicados e verificamos a visibilidade usando exemplos que podem ser calculados manualmente."
+      },
+      {
+        "index": "03",
+        "title": "Uma interface para todos os comandos",
+        "body": "Cada ação é um comando. Os menus, CLI, canal de controle JSON e servidor MCP enviam os mesmos ids, para que um agente possa fazer tudo o que uma pessoa pode."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / Espaço de trabalho da missão",
+    "meta": "Um cenário · Uma linha do tempo",
+    "title": "Explore a simulação",
+    "lede": "Mova o controle deslizante de tempo para ver como a posição do satélite muda. Selecione um intervalo de tempo para ver o ângulo de elevação máximo acima do horizonte.",
+    "annotations": [
+      {
+        "label": "Órbita · Traçado no solo",
+        "body": "Arraste para girar a Terra. A linha sólida segue a órbita da ISS e a linha tracejada traça sua trajetória na Terra."
+      },
+      {
+        "label": "Passar no replay",
+        "body": "Escolha uma passagem para saltar para a elevação máxima. Pressione play para acompanhar a mudança de alcance e elevação."
+      },
+      {
+        "label": "Constelação LEO simulada",
+        "body": "Links verdes marcam os satélites em um modelo de 576 satélites pelo menos 10° acima do horizonte local."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCRAFT / Passagens locais",
+      "station": "Estação terrestre",
+      "ip": "Localização aprox. por IP",
+      "locating": "Localizando estação…",
+      "unavailable": "Localização IP indisponível. Insira as coordenadas.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "apply": "Definir estação",
+      "cancel": "Cancelar",
+      "tag": "Alfa inicial",
+      "scenarioTab": "Cenário",
+      "fleet": "Constelação LEO simulada",
+      "visible": "Satélites visíveis",
+      "peak": "Elevação máxima",
+      "drag": "Arraste para girar",
+      "speed": "Velocidade de reprodução",
+      "outside": "Abaixo da elevação mínima",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Diminuir zoom",
+      "footprint": "Cobertura da estação",
+      "scenario": "Cenário",
+      "layers": "Camadas",
+      "groundTrack": "Traçado no solo",
+      "accessCone": "Cone de acesso",
+      "labels": "Etiquetas",
+      "satellite": "ISS",
+      "satelliteMeta": "LEÃO · 420 km",
+      "accessWindows": "Janelas de visibilidade",
+      "status": "Estado",
+      "elevation": "Elevação",
+      "range": "Distância",
+      "inPass": "Passagem em curso",
+      "belowHorizon": "Abaixo do horizonte",
+      "nextPass": "Próxima passagem",
+      "illustrative": "Órbita ilustrativa · Sem SGP4",
+      "orbit": "Órbita",
+      "stationKey": "Estação",
+      "accessKey": "Acesso",
+      "utc": "UTC",
+      "day": "24H",
+      "play": "Reproduzir o cenário",
+      "pause": "Pausar o cenário",
+      "timeLabel": "Hora do dia, UTC",
+      "windowLabel": "Passe",
+      "duration": "min",
+      "noWindows": "O satélite não está visível hoje.",
+      "stageLabel": "Globo ortográfico ilustrativo mostrando a trajetória terrestre da ISS, a estação terrestre local e a geometria de acesso.",
+      "reset": "Redefinir"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "Código aberto · Conhecimento compartilhado",
+    "title": "O espaço pertence a todos.",
+    "lede": "Desenvolvemos ferramentas de código aberto para análise de missões espaciais e publicamos nossos métodos, código-fonte e resultados de testes.",
+    "featuredNote": "Projeto de código aberto",
+    "featuredName": "STKCraft",
+    "featuredCategory": "Análise de missão espacial · Geometria · Tempo",
+    "featuredStatus": "Código aberto",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "Colaboração aberta"
+      }
+    ],
+    "seeAll": "Explore nossa organização",
+    "note": "Explore nossos projetos, contribua com código ou use as bibliotecas independentes de geometria e tempo."
+  },
+  "principles": {
+    "kicker": "04 / Princípios",
+    "meta": "Princípios de engenharia aberta",
+    "titleA": "Nossos princípios",
+    "titleB": "para desenvolvimento de software",
+    "lede": "Métodos abertos, evidências reproduzíveis e ferramentas acessíveis orientam o nosso trabalho.",
+    "items": [
+      {
+        "index": "01",
+        "title": "Código aberto",
+        "body": "MIT ou Apache-2.0. Leia, bifurque e desenvolva. A fonte é o produto, não uma prévia."
+      },
+      {
+        "index": "02",
+        "title": "Cálculos verificados",
+        "body": "Uma referência publicada por trás de cada camada numérica. Quando um valor não pode ser verificado, a resposta é um erro – nunca uma suposição."
+      },
+      {
+        "index": "03",
+        "title": "Aplicativos nativos",
+        "body": "O aplicativo de desktop é compilado diretamente do código-fonte sem um navegador incorporado."
+      },
+      {
+        "index": "04",
+        "title": "Suporte ao agente de IA",
+        "body": "Cada ação do usuário é um comando. A CLI, o canal de controle JSON e o servidor MCP alcançam o mesmo mecanismo que uma pessoa."
+      },
+      {
+        "index": "05",
+        "title": "Seu cenário, sua máquina",
+        "body": "Arquivos locais. Sem telemetria, sem servidor de licença, sem ida e volta na nuvem entre você e seu trabalho."
+      },
+      {
+        "index": "06",
+        "title": "Em todos os lugares",
+        "body": "macOS, Windows, Linux, FreeBSD e navegador via WebAssembly — uma base de código Rust, sem plataforma de segunda classe."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / Estado",
+    "meta": "Alfa inicial · Desenvolvimento ativo",
+    "titleA": "Status de desenvolvimento",
+    "titleB": "e resultados de testes",
+    "lede": "Esta é uma versão inicial. Testamos os recursos existentes em relação aos dados de referência publicados e documentamos os recursos planejados no roteiro do projeto.",
+    "shippedTitle": "Recursos disponíveis",
+    "nextTitle": "Em andamento",
+    "shipped": [
+      "Escalas de tempo digitadas, segundos bissextos e datas julianas em duas partes",
+      "SGP4 / SDP4 · AIAA — Cálculos de órbita verificados em relação aos dados de referência",
+      "SOFA — Sistemas de coordenadas e rotações verificados em relação aos valores de referência",
+      "Visibilidade de satélites de estações terrestres",
+      "Documento de cenário, registro de comando e CLI",
+      "Janela de visualização 3D e janela nativa",
+      "Efemérides, planetas e luas de núcleos verificados",
+      "Servidor MCP, habilidades e uma superfície de modelo",
+      "Sensores, alvos e intervalos de contato",
+      "Corpora CCSDS e NAIF, pesquisáveis offline"
+    ],
+    "next": [
+      "Exibir alvos no mundo",
+      "Os comandos mais recentes na janela",
+      "Análise de cobertura sobre uma grade ou polígono",
+      "Uma linha do tempo para cenários multissatélites",
+      "Cenários de loja de extensão e equipe"
+    ],
+    "calloutTitle": "O código-fonte está disponível. Os instaladores chegarão mais tarde.",
+    "calloutBody": "Crie o STKCraft a partir do código-fonte hoje mesmo, leia o roteiro ou siga os lançamentos no GitHub. Os primeiros instaladores aparecerão lá.",
+    "calloutLink": "Código fonte",
+    "releasesLink": "Assistir lançamentos",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "Sem telemetria",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / Comece",
+    "meta": "Código aberto · Gratuito",
+    "titleA": "Junte-se à",
+    "titleB": "nossa comunidade",
+    "lede": "Explore o código-fonte, acompanhe o desenvolvimento e contribua com o projeto.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "Código fonte",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "Esta versão inicial está incompleta. Consulte o roteiro para recursos planejados."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — Software gratuito e de código aberto para análise de missões espaciais.",
+    "columns": [
+      {
+        "title": "O projeto",
+        "links": [
+          {
+            "label": "O que é isso",
+            "href": "#craft"
+          },
+          {
+            "label": "Área de trabalho",
+            "href": "#workspace"
+          },
+          {
+            "label": "Abra o GeoCalc",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "Fonte GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "Módulo de tempo",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Princípios",
+            "href": "#principles"
+          },
+          {
+            "label": "Estado",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "Projetos abertos",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Identidade visual",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "Recursos",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "Lançamentos",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "Roteiro",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "Comunidade",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · Colaboradores",
+    "license": "MIT / Apache-2.0",
+    "free": "Gratuito e de código aberto",
+    "trademark": "O código-fonte e os recursos de terceiros estão sujeitos às suas respectivas licenças."
+  }
+}

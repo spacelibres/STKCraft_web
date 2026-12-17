@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — 우주 임무 분석 · 오픈 소스",
+    "description": "STKCraft는 오픈 소스 우주 임무 분석 도구입니다. 위성, 지상국, 센서, 관측 대상으로 시나리오를 구성하고 궤도를 예측해 각 대상이 언제부터 얼마나 오래 보이는지 정확히 확인하세요.",
+    "ogTitle": "STKCraft — 위성이 언제 보일지 알아보세요.",
+    "ogDescription": "STKCraft는 오픈 소스 우주 임무 분석 도구입니다. 위성, 지상국, 센서, 관측 대상으로 시나리오를 구성하고 궤도를 예측해 각 대상이 언제부터 얼마나 오래 보이는지 정확히 확인하세요."
+  },
+  "nav": {
+    "craft": "소개",
+    "workspace": "작업 공간",
+    "modules": "모듈",
+    "family": "spacelibre",
+    "principles": "개발 원칙",
+    "status": "개발 현황",
+    "start": "시작하기",
+    "source": "GitHub",
+    "menu": "메뉴 열기",
+    "close": "메뉴 닫기",
+    "primary": "기본",
+    "sections": "섹션",
+    "skip": "콘텐츠로 건너뛰기"
+  },
+  "modules": {
+    "kicker": "모듈",
+    "meta": "GeoCalc · Rust",
+    "title": "시간부터 기하학까지.",
+    "lede": "온라인에서 GeoCalc를 사용하여 시간과 기하학을 계산하거나 두 라이브러리를 소프트웨어에 통합하세요.",
+    "open": "GeoCalc 열기",
+    "source": "소스 코드",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "온라인 작업 공간 + 기하학 라이브러리",
+        "description": "로컬 SPICE 커널로 구동되는 대화형 작업 공간에서 태양계 기하학, 상태 벡터 및 이벤트 검색을 살펴보세요. 시간 변환 및 API 참조가 포함됩니다.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "시간 라이브러리 · GeoCalc에 통합됨",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · 시간 척도와 우주선 시계 판독값을 애플리케이션에서 직접 변환하거나 라이브러리를 소프트웨어에 통합하세요.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "언어",
+    "languageShort": "KO",
+    "themeLight": "밝은 테마로 전환",
+    "themeDark": "어두운 테마로 전환",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "우주 임무 분석 · 오픈 소스",
+    "wordmark": "STKCRAFT",
+    "title": "위성이 언제 보일지 알아보세요.",
+    "lede": "STKCraft는 오픈 소스 우주 임무 분석 도구입니다. 위성, 지상국, 센서, 관측 대상으로 시나리오를 구성하고 궤도를 예측해 각 대상이 언제부터 얼마나 오래 보이는지 정확히 확인하세요.",
+    "primary": "STKCraft 둘러보기",
+    "secondary": "소스 코드",
+    "meta": "Rust · 초기 알파 · 구독 없음",
+    "by": "spacelibre · 오픈소스 프로젝트"
+  },
+  "craft": {
+    "kicker": "01 / 소개",
+    "meta": "우주 임무 분석 · Rust",
+    "titleA": "우주 임무 분석 ·",
+    "titleB": "오픈 소스",
+    "lede": "위성 궤도를 시뮬레이션하여 각 지상국에 어떤 표적이 언제, 얼마나 오랫동안 보이는지 확인하세요. AI 에이전트를 사용하여 애플리케이션을 제어할 수도 있습니다.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "위성 패스",
+        "body": "하나의 시뮬레이션으로 위성, 지상국, 센서 및 타겟을 결합합니다. 각 접촉의 시작과 끝을 계산합니다."
+      },
+      {
+        "index": "02",
+        "title": "검증된 계산",
+        "body": "SGP4 · SOFA — 궤도 계산 및 시간 변환을 공개된 참고 데이터와 비교하고 손으로 계산할 수 있는 예시를 사용하여 가시성을 확인합니다."
+      },
+      {
+        "index": "03",
+        "title": "모든 명령을 위한 하나의 인터페이스",
+        "body": "모든 행동은 명령이다. 메뉴, CLI, JSON 제어 채널 및 MCP 서버는 동일한 ID를 전달하므로 에이전트는 사람이 할 수 있는 모든 작업을 수행할 수 있습니다."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / 미션작업공간",
+    "meta": "하나의 시나리오 · 하나의 타임라인",
+    "title": "시뮬레이션 살펴보기",
+    "lede": "시간 슬라이더를 움직여 위성 위치가 어떻게 변하는지 확인하세요. 수평선 위의 최대 고도 각도를 확인하려면 시간 간격을 선택하세요.",
+    "annotations": [
+      {
+        "label": "궤도 · 지상 궤적",
+        "body": "지구를 회전하려면 드래그하세요. 실선은 ISS 궤도를 따르고 점선은 지구에서의 경로를 추적합니다."
+      },
+      {
+        "label": "리플레이 통과",
+        "body": "최고 고도로 점프하려면 패스를 선택하세요. 변화하는 범위와 고도를 따라가려면 재생을 누르세요."
+      },
+      {
+        "label": "저궤도 위성군 시뮬레이션",
+        "body": "녹색 링크는 576개 위성 모델의 위성을 지역 지평선에서 최소 10° 이상 표시합니다."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCraft / 지상국 상공 통과",
+      "station": "지상국",
+      "ip": "IP 기반 추정 위치",
+      "locating": "역을 찾는 중…",
+      "unavailable": "IP 위치를 사용할 수 없습니다. 좌표를 입력하세요.",
+      "latitude": "위도",
+      "longitude": "경도",
+      "apply": "스테이션 설정",
+      "cancel": "취소",
+      "tag": "초기 알파",
+      "scenarioTab": "시나리오",
+      "fleet": "저궤도 위성군 시뮬레이션",
+      "visible": "가시 위성",
+      "peak": "최대 고도각",
+      "drag": "드래그하여 회전",
+      "speed": "재생 속도",
+      "outside": "최소 고도각 미만",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "footprint": "지상국 가시 범위",
+      "scenario": "시나리오",
+      "layers": "레이어",
+      "groundTrack": "지상 궤적",
+      "accessCone": "액세스 콘",
+      "labels": "라벨",
+      "satellite": "ISS",
+      "satelliteMeta": "레오 · 420km",
+      "accessWindows": "가시 시간대",
+      "status": "상태",
+      "elevation": "고도각",
+      "range": "거리",
+      "inPass": "통과 중",
+      "belowHorizon": "지평선 아래",
+      "nextPass": "다음 통과",
+      "illustrative": "예시 궤도 · SGP4 미사용",
+      "orbit": "궤도",
+      "stationKey": "역",
+      "accessKey": "액세스",
+      "utc": "UTC",
+      "day": "24시간",
+      "play": "시나리오 재생",
+      "pause": "시나리오 일시 정지",
+      "timeLabel": "시간(UTC)",
+      "windowLabel": "패스",
+      "duration": "분",
+      "noWindows": "오늘은 위성이 보이지 않습니다.",
+      "stageLabel": "ISS 지상 트랙, 로컬 지상국 및 접근 기하학을 보여주는 직교 지구본 예시입니다.",
+      "reset": "재설정"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "오픈 소스 · 지식 공유",
+    "title": "공간은 모두의 것입니다.",
+    "lede": "우리는 우주 임무 분석을 위한 오픈 소스 도구를 개발하고 방법, 소스 코드 및 테스트 결과를 게시합니다.",
+    "featuredNote": "오픈소스 프로젝트",
+    "featuredName": "STKCraft",
+    "featuredCategory": "우주임무분석·기하학·시간",
+    "featuredStatus": "오픈 소스",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "열린 협업"
+      }
+    ],
+    "seeAll": "우리 조직을 살펴보세요",
+    "note": "프로젝트를 탐색하고, 코드를 제공하거나, 독립적인 기하학 및 시간 라이브러리를 사용하세요."
+  },
+  "principles": {
+    "kicker": "04 / 원칙",
+    "meta": "개방형 엔지니어링 원칙",
+    "titleA": "소프트웨어 개발",
+    "titleB": "원칙",
+    "lede": "공개 방법, 재현 가능한 증거 및 접근 가능한 도구가 우리 작업의 지침이 됩니다.",
+    "items": [
+      {
+        "index": "01",
+        "title": "오픈 소스",
+        "body": "MIT 또는 Apache-2.0. 읽고, 포크하고, 구축하세요. 출처는 미리보기가 아닌 제품입니다."
+      },
+      {
+        "index": "02",
+        "title": "검증된 계산",
+        "body": "모든 숫자 레이어 뒤에 게시된 참조입니다. 값을 확인할 수 없는 경우 대답은 오류이며 추측이 아닙니다."
+      },
+      {
+        "index": "03",
+        "title": "기본 애플리케이션",
+        "body": "데스크톱 애플리케이션은 내장된 브라우저 없이 소스 코드에서 직접 컴파일됩니다."
+      },
+      {
+        "index": "04",
+        "title": "AI 에이전트 지원",
+        "body": "모든 사용자 작업은 명령입니다. CLI, JSON 제어 채널 및 MCP 서버는 사람과 동일한 엔진에 도달합니다."
+      },
+      {
+        "index": "05",
+        "title": "당신의 시나리오, 당신의 머신",
+        "body": "로컬 파일. 원격 측정도 없고, 라이센스 서버도 없고, 작업과 클라우드 간의 왕복도 없습니다."
+      },
+      {
+        "index": "06",
+        "title": "모든 곳에서",
+        "body": "macOS, Windows, Linux, FreeBSD 및 WebAssembly를 통한 브라우저 — 하나의 Rust 코드베이스, 2급 플랫폼 없음."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / 현황",
+    "meta": "초기 알파 · 활발한 개발",
+    "titleA": "개발현황",
+    "titleB": "그리고 테스트 결과",
+    "lede": "이것은 초기 버전입니다. 우리는 게시된 참조 데이터에 대해 기존 기능을 테스트하고 프로젝트 로드맵에 계획된 기능을 문서화합니다.",
+    "shippedTitle": "사용 가능한 기능",
+    "nextTitle": "진행중",
+    "shipped": [
+      "입력된 시간 척도, 윤초 및 두 부분으로 구성된 율리우스력 날짜",
+      "SGP4 / SDP4 · AIAA — 참조 데이터와 비교하여 궤도 계산 확인",
+      "SOFA — 참조 값과 비교하여 좌표계 및 회전 확인",
+      "지상국에서 위성의 가시성",
+      "시나리오 문서, 명령 레지스트리 및 CLI",
+      "3D 뷰포트 및 기본 창",
+      "검증된 커널의 천문력, 행성 및 달",
+      "MCP 서버, 기술 및 모델 표면",
+      "센서, 대상 및 접촉 간격",
+      "CCSDS 및 NAIF 말뭉치, 오프라인으로 검색 가능"
+    ],
+    "next": [
+      "지구본에 타겟 표시",
+      "창의 최신 명령",
+      "그리드 또는 폴리곤에 대한 커버리지 분석",
+      "다중 위성 시나리오의 타임라인",
+      "확장 저장소 및 팀 시나리오"
+    ],
+    "calloutTitle": "소스 코드를 사용할 수 있습니다. 설치 프로그램이 나중에 올 예정입니다.",
+    "calloutBody": "지금 소스에서 STKCraft를 빌드하고, 로드맵을 읽거나, GitHub에서 릴리스를 따르세요. 첫 번째 설치 프로그램이 여기에 나타납니다.",
+    "calloutLink": "소스 코드",
+    "releasesLink": "출시작 보기",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "원격 측정 없음",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / 시작하다",
+    "meta": "오픈 소스 · 무료",
+    "titleA": "커뮤니티에",
+    "titleB": "참여하세요",
+    "lede": "소스 코드를 탐색하고, 개발 과정을 따르고, 프로젝트에 기여하세요.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "소스 코드",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "이 초기 버전은 불완전합니다. 계획된 기능에 대한 로드맵을 참조하세요."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — 우주 임무 분석을 위한 무료 오픈 소스 소프트웨어입니다.",
+    "columns": [
+      {
+        "title": "소개",
+        "links": [
+          {
+            "label": "그것은 무엇입니까",
+            "href": "#craft"
+          },
+          {
+            "label": "작업 공간",
+            "href": "#workspace"
+          },
+          {
+            "label": "GeoCalc 열기",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "GeoCalc 소스",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "시간 모듈",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "원칙",
+            "href": "#principles"
+          },
+          {
+            "label": "상태",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "프로젝트 열기",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "시각적 아이덴티티",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "자원",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "릴리스",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "로드맵",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "커뮤니티",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · 기여자",
+    "license": "MIT / Apache-2.0",
+    "free": "무료 및 오픈 소스",
+    "trademark": "소스 코드 및 타사 리소스에는 해당 라이선스가 적용됩니다."
+  }
+}

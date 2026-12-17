@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — Phân tích sứ mệnh không gian · Nguồn mở",
+    "description": "STKCraft là công cụ mã nguồn mở để phân tích nhiệm vụ không gian. Hãy tạo một kịch bản gồm vệ tinh, trạm mặt đất, cảm biến và mục tiêu. Tính vị trí của chúng theo thời gian để biết chính xác những đối tượng nào nằm trong tầm nhìn của nhau, vào lúc nào và trong bao lâu.",
+    "ogTitle": "STKCraft — Biết trước khi nào vệ tinh vào tầm nhìn.",
+    "ogDescription": "STKCraft là công cụ mã nguồn mở để phân tích nhiệm vụ không gian. Hãy tạo một kịch bản gồm vệ tinh, trạm mặt đất, cảm biến và mục tiêu. Tính vị trí của chúng theo thời gian để biết chính xác những đối tượng nào nằm trong tầm nhìn của nhau, vào lúc nào và trong bao lâu."
+  },
+  "nav": {
+    "craft": "Tổng quan",
+    "workspace": "Không gian làm việc",
+    "modules": "Mô-đun",
+    "family": "spacelibre",
+    "principles": "Nguyên tắc",
+    "status": "Trạng thái",
+    "start": "Bắt đầu",
+    "source": "GitHub",
+    "menu": "Mở trình đơn",
+    "close": "Đóng trình đơn",
+    "primary": "Chính",
+    "sections": "Phần",
+    "skip": "Chuyển đến nội dung"
+  },
+  "modules": {
+    "kicker": "Mô-đun",
+    "meta": "GeoCalc · Rust",
+    "title": "Từ thời gian đến hình học.",
+    "lede": "Sử dụng GeoCalc trực tuyến để tính toán thời gian và hình học hoặc tích hợp hai thư viện vào phần mềm của bạn.",
+    "open": "Mở GeoCalc",
+    "source": "Mã nguồn",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "Không gian làm việc trực tuyến + thư viện hình học",
+        "description": "Khám phá hình học hệ mặt trời, vectơ trạng thái và tìm kiếm sự kiện trong không gian làm việc tương tác được hỗ trợ bởi hạt nhân SPICE cục bộ. Bao gồm chuyển đổi thời gian và tham chiếu API.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "Thư viện thời gian · Tích hợp trong GeoCalc",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · Chuyển đổi thang thời gian và chỉ số đồng hồ tàu vũ trụ trực tiếp trong ứng dụng hoặc tích hợp thư viện vào phần mềm của bạn.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "Ngôn ngữ",
+    "languageShort": "VI",
+    "themeLight": "Chuyển sang giao diện nhẹ nhàng",
+    "themeDark": "Chuyển sang chủ đề tối",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "Phân tích sứ mệnh không gian · Nguồn mở",
+    "wordmark": "STKCRAFT",
+    "title": "Biết trước khi nào vệ tinh vào tầm nhìn.",
+    "lede": "STKCraft là công cụ mã nguồn mở để phân tích nhiệm vụ không gian. Hãy tạo một kịch bản gồm vệ tinh, trạm mặt đất, cảm biến và mục tiêu. Tính vị trí của chúng theo thời gian để biết chính xác những đối tượng nào nằm trong tầm nhìn của nhau, vào lúc nào và trong bao lâu.",
+    "primary": "Khám phá STKCraft",
+    "secondary": "Mã nguồn",
+    "meta": "Rust · Giai đoạn đầu alpha · Không đăng ký",
+    "by": "spacelibre · Một dự án nguồn mở"
+  },
+  "craft": {
+    "kicker": "01 / Tổng quan",
+    "meta": "Phân tích sứ mệnh không gian · Rust",
+    "titleA": "Phân tích sứ mệnh không gian ·",
+    "titleB": "Nguồn mở",
+    "lede": "Mô phỏng quỹ đạo vệ tinh để xem mỗi trạm mặt đất có thể nhìn thấy mục tiêu nào, khi nào và trong bao lâu. Bạn cũng có thể sử dụng tác nhân AI để điều khiển ứng dụng.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Vé vệ tinh",
+        "body": "Kết hợp các vệ tinh, trạm mặt đất, cảm biến và mục tiêu trong một mô phỏng. Tính toán điểm bắt đầu và kết thúc của mỗi liên hệ."
+      },
+      {
+        "index": "02",
+        "title": "Tính toán đã được xác minh",
+        "body": "SGP4 · SOFA — Chúng tôi so sánh các tính toán quỹ đạo và chuyển đổi thời gian với dữ liệu tham chiếu đã công bố và kiểm tra khả năng hiển thị bằng các ví dụ có thể được tính toán bằng tay."
+      },
+      {
+        "index": "03",
+        "title": "Một giao diện cho tất cả các lệnh",
+        "body": "Mỗi hành động là một mệnh lệnh. Các menu, CLI, kênh điều khiển JSON và máy chủ MCP gửi cùng một id, vì vậy nhân viên hỗ trợ có thể làm bất cứ điều gì mà một người có thể làm."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02/ Nhiệm vụ không gian làm việc",
+    "meta": "Một kịch bản · Một dòng thời gian",
+    "title": "Khám phá mô phỏng",
+    "lede": "Di chuyển thanh trượt thời gian để xem vị trí của vệ tinh thay đổi như thế nào. Chọn khoảng thời gian để xem góc cao tối đa phía trên đường chân trời.",
+    "annotations": [
+      {
+        "label": "Quỹ đạo · Vệt quỹ đạo trên mặt đất",
+        "body": "Kéo để xoay Trái đất. Đường liền nét đi theo quỹ đạo của ISS và đường đứt nét vạch ra đường đi của nó trên Trái đất."
+      },
+      {
+        "label": "Vượt qua phát lại",
+        "body": "Chọn một đường chuyền để nhảy lên độ cao cao nhất. Nhấn phát để theo dõi phạm vi và độ cao thay đổi."
+      },
+      {
+        "label": "Chùm vệ tinh mô phỏng ở quỹ đạo thấp quanh Trái Đất",
+        "body": "Các liên kết xanh đánh dấu các vệ tinh trong mô hình 576 vệ tinh ở độ cao ít nhất 10° so với đường chân trời địa phương."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCRAFT / Các lượt bay qua khu vực của bạn",
+      "station": "Trạm mặt đất",
+      "ip": "Vị trí ước tính theo IP",
+      "locating": "Trạm định vị…",
+      "unavailable": "Vị trí IP không có sẵn. Nhập tọa độ.",
+      "latitude": "Vĩ độ",
+      "longitude": "Kinh độ",
+      "apply": "Đặt trạm",
+      "cancel": "Hủy bỏ",
+      "tag": "Alpha sớm",
+      "scenarioTab": "Kịch bản",
+      "fleet": "Chùm vệ tinh mô phỏng ở quỹ đạo thấp quanh Trái Đất",
+      "visible": "Vệ tinh trong tầm nhìn",
+      "peak": "Góc ngẩng cực đại",
+      "drag": "Kéo để xoay",
+      "speed": "Tốc độ phát lại",
+      "outside": "Dưới ngưỡng góc ngẩng",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "footprint": "Vùng phủ của trạm",
+      "scenario": "Kịch bản",
+      "layers": "Lớp",
+      "groundTrack": "Vệt quỹ đạo trên mặt đất",
+      "accessCone": "nón truy cập",
+      "labels": "Nhãn",
+      "satellite": "ISS",
+      "satelliteMeta": "LEO · 420 km",
+      "accessWindows": "Khoảng thời gian quan sát được",
+      "status": "Trạng thái",
+      "elevation": "Góc ngẩng",
+      "range": "Khoảng cách",
+      "inPass": "Đang bay qua",
+      "belowHorizon": "Dưới chân trời",
+      "nextPass": "Lượt bay qua tiếp theo",
+      "illustrative": "Quỹ đạo minh họa · Không dùng SGP4",
+      "orbit": "Quỹ đạo",
+      "stationKey": "Trạm",
+      "accessKey": "Truy cập",
+      "utc": "UTC",
+      "day": "24H",
+      "play": "Phát kịch bản",
+      "pause": "Tạm dừng kịch bản",
+      "timeLabel": "Thời gian trong ngày, UTC",
+      "windowLabel": "Vượt qua",
+      "duration": "phút",
+      "noWindows": "Vệ tinh hôm nay không nhìn thấy được.",
+      "stageLabel": "Quả địa cầu chính tả minh họa hiển thị đường đi trên mặt đất của ISS, trạm mặt đất địa phương và hình học truy cập.",
+      "reset": "Đặt lại"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "Nguồn mở · Kiến thức được chia sẻ",
+    "title": "Không gian thuộc về tất cả mọi người.",
+    "lede": "Chúng tôi phát triển các công cụ nguồn mở để phân tích sứ mệnh không gian và xuất bản các phương pháp, mã nguồn và kết quả thử nghiệm của chúng tôi.",
+    "featuredNote": "Dự án nguồn mở",
+    "featuredName": "STKCraft",
+    "featuredCategory": "Phân tích sứ mệnh không gian · Hình học · Thời gian",
+    "featuredStatus": "Nguồn mở",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "Hợp tác mở"
+      }
+    ],
+    "seeAll": "Khám phá tổ chức của chúng tôi",
+    "note": "Khám phá các dự án của chúng tôi, đóng góp mã hoặc sử dụng các thư viện hình học và thời gian độc lập."
+  },
+  "principles": {
+    "kicker": "04/ Nguyên tắc",
+    "meta": "Nguyên tắc kỹ thuật mở",
+    "titleA": "Nguyên tắc của chúng tôi",
+    "titleB": "để phát triển phần mềm",
+    "lede": "Các phương pháp mở, bằng chứng có thể tái tạo và các công cụ có thể truy cập hướng dẫn công việc của chúng tôi.",
+    "items": [
+      {
+        "index": "01",
+        "title": "Nguồn mở",
+        "body": "MIT hoặc Apache-2.0. Đọc nó, phân nhánh nó, xây dựng trên nó. Nguồn là sản phẩm, không phải bản xem trước."
+      },
+      {
+        "index": "02",
+        "title": "Tính toán đã được xác minh",
+        "body": "Một tài liệu tham khảo được xuất bản đằng sau mỗi lớp số. Khi không thể xác minh một giá trị, câu trả lời là lỗi — không bao giờ là phỏng đoán."
+      },
+      {
+        "index": "03",
+        "title": "Ứng dụng gốc",
+        "body": "Ứng dụng dành cho máy tính để bàn được biên dịch trực tiếp từ mã nguồn mà không cần trình duyệt nhúng."
+      },
+      {
+        "index": "04",
+        "title": "Hỗ trợ đại lý AI",
+        "body": "Mỗi hành động của người dùng là một lệnh. Kênh điều khiển CLI, JSON và máy chủ MCP tiếp cận cùng một công cụ mà một người sử dụng."
+      },
+      {
+        "index": "05",
+        "title": "Kịch bản của bạn, máy của bạn",
+        "body": "Các tập tin cục bộ. Không có phép đo từ xa, không có máy chủ cấp phép, không có chuyến đi khứ hồi trên đám mây giữa bạn và công việc của bạn."
+      },
+      {
+        "index": "06",
+        "title": "Mọi nơi",
+        "body": "macOS, Windows, Linux, FreeBSD và trình duyệt thông qua WebAssugging - một cơ sở mã Rust, không có nền tảng hạng hai."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05/ Trạng thái",
+    "meta": "Giai đoạn đầu alpha · Phát triển tích cực",
+    "titleA": "Tình trạng phát triển",
+    "titleB": "và kết quả kiểm tra",
+    "lede": "Đây là phiên bản đầu tiên. Chúng tôi kiểm tra các tính năng hiện có dựa trên dữ liệu tham chiếu đã xuất bản và ghi lại các tính năng được lên kế hoạch trong lộ trình dự án.",
+    "shippedTitle": "Các tính năng có sẵn",
+    "nextTitle": "Đang tiến hành",
+    "shipped": [
+      "Thang thời gian được gõ, giây nhuận và ngày Julian gồm hai phần",
+      "SGP4 / SDP4 · AIAA — Tính toán quỹ đạo được kiểm tra dựa trên dữ liệu tham chiếu",
+      "SOFA — Hệ tọa độ và phép quay được kiểm tra dựa trên các giá trị tham chiếu",
+      "Tầm nhìn của vệ tinh từ trạm mặt đất",
+      "Tài liệu kịch bản, sổ đăng ký lệnh và CLI",
+      "Chế độ xem 3D và cửa sổ gốc",
+      "Lịch thiên văn, hành tinh và mặt trăng từ hạt nhân đã được xác minh",
+      "Máy chủ MCP, kỹ năng và bề mặt mô hình",
+      "Cảm biến, mục tiêu và khoảng thời gian tiếp xúc",
+      "CCSDS và NAIF corpora, có thể tìm kiếm ngoại tuyến"
+    ],
+    "next": [
+      "Hiển thị mục tiêu trên toàn cầu",
+      "Các lệnh mới nhất trong cửa sổ",
+      "Phân tích vùng phủ sóng trên lưới hoặc đa giác",
+      "Dòng thời gian cho các kịch bản đa vệ tinh",
+      "Kịch bản nhóm và cửa hàng mở rộng"
+    ],
+    "calloutTitle": "Mã nguồn có sẵn. Trình cài đặt sẽ đến sau.",
+    "calloutBody": "Xây dựng STKCraft từ nguồn ngay hôm nay, đọc lộ trình hoặc theo dõi các bản phát hành trên GitHub. Các trình cài đặt đầu tiên sẽ xuất hiện ở đó.",
+    "calloutLink": "Mã nguồn",
+    "releasesLink": "Xem các bản phát hành",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "Không đo từ xa",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06/ Bắt đầu",
+    "meta": "Mã nguồn mở · Miễn phí",
+    "titleA": "Tham gia",
+    "titleB": "cộng đồng của chúng tôi",
+    "lede": "Khám phá mã nguồn, theo dõi quá trình phát triển và đóng góp cho dự án.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "Mã nguồn",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "Phiên bản đầu tiên này chưa đầy đủ. Xem lộ trình cho các tính năng được lên kế hoạch."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — Phần mềm mã nguồn mở và miễn phí để phân tích sứ mệnh không gian.",
+    "columns": [
+      {
+        "title": "Tổng quan",
+        "links": [
+          {
+            "label": "Nó là gì",
+            "href": "#craft"
+          },
+          {
+            "label": "Không gian làm việc",
+            "href": "#workspace"
+          },
+          {
+            "label": "Mở GeoCalc",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "nguồn GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "Mô-đun thời gian",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Nguyên tắc",
+            "href": "#principles"
+          },
+          {
+            "label": "Trạng thái",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "Dự án mở",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Nhận dạng trực quan",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "Tài nguyên",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "phát hành",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "Lộ trình",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "cộng đồng",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · Người đóng góp",
+    "license": "MIT / Apache-2.0",
+    "free": "Nguồn mở và miễn phí",
+    "trademark": "Mã nguồn và tài nguyên của bên thứ ba phải tuân theo giấy phép tương ứng của họ."
+  }
+}

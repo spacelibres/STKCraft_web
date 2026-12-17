@@ -1,13 +1,13 @@
 import type { SiteContent } from "@/lib/content";
 import { HeroCanvas } from "./HeroCanvas";
 
-export function Hero({ hero }: { hero: SiteContent["hero"] }) {
+export function Hero({ hero,scroll }: {scroll:string; hero: SiteContent["hero"] }) {
   return (
     <section id="top" className="hero frame" aria-labelledby="hero-title">
       <HeroCanvas />
       <div className="hero__clear" aria-hidden="true" />
       <div className="hero__cue" aria-hidden="true">
-        <span className="mono">Scroll</span>
+        <span className="mono">{scroll}</span>
         <span className="hero__cue-line" />
         <span className="mono">00—100</span>
       </div>

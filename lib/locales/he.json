@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — ניתוח משימת חלל · קוד פתוח",
+    "description": "STKCraft היא תוכנה בקוד פתוח לניתוח משימות חלל. בנו תרחיש עם לוויינים, תחנות קרקע, חיישנים ומטרות. חשבו את מיקומם לאורך זמן וגלו בדיוק מתי יש קו ראייה בין כל שני עצמים ולכמה זמן.",
+    "ogTitle": "STKCraft — מתי הלוויין ייכנס לטווח הראייה?",
+    "ogDescription": "STKCraft היא תוכנה בקוד פתוח לניתוח משימות חלל. בנו תרחיש עם לוויינים, תחנות קרקע, חיישנים ומטרות. חשבו את מיקומם לאורך זמן וגלו בדיוק מתי יש קו ראייה בין כל שני עצמים ולכמה זמן."
+  },
+  "nav": {
+    "craft": "סקירה",
+    "workspace": "סביבת עבודה",
+    "modules": "מודולים",
+    "family": "spacelibre",
+    "principles": "עקרונות",
+    "status": "מצב הפרויקט",
+    "start": "מתחילים",
+    "source": "GitHub",
+    "menu": "פתח את התפריט",
+    "close": "סגור תפריט",
+    "primary": "ראשוני",
+    "sections": "קטעים",
+    "skip": "דלג לתוכן"
+  },
+  "modules": {
+    "kicker": "מודולים",
+    "meta": "GeoCalc · Rust",
+    "title": "מזמן לגיאומטריה.",
+    "lede": "השתמש ב-GeoCalc באינטרנט כדי לחשב זמן וגיאומטריה, או שלב את שתי הספריות בתוכנה שלך.",
+    "open": "פתח את GeoCalc",
+    "source": "קוד מקור",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "סביבת עבודה מקוונת + ספריית גיאומטריה",
+        "description": "חקור את הגיאומטריה של מערכת השמש, וקטורי מצב וחיפושי אירועים בסביבת עבודה אינטראקטיבית המופעלת על ידי גרעיני SPICE מקומיים. כולל המרת זמן והפניית API.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "ספריית זמן · משולבת ב-GeoCalc",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · המר סולמות זמן וקריאת שעון חללית ישירות באפליקציה או שלב את הספרייה בתוכנה שלך.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "שפה",
+    "languageShort": "HE",
+    "themeLight": "עבור לנושא קל",
+    "themeDark": "עבור לנושא כהה",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "ניתוח משימת חלל · קוד פתוח",
+    "wordmark": "STKCRAFT",
+    "title": "מתי הלוויין ייכנס לטווח הראייה?",
+    "lede": "STKCraft היא תוכנה בקוד פתוח לניתוח משימות חלל. בנו תרחיש עם לוויינים, תחנות קרקע, חיישנים ומטרות. חשבו את מיקומם לאורך זמן וגלו בדיוק מתי יש קו ראייה בין כל שני עצמים ולכמה זמן.",
+    "primary": "היכרות עם STKCraft",
+    "secondary": "קוד מקור",
+    "meta": "Rust · אלפא מוקדם · ללא מנוי",
+    "by": "spacelibre · פרויקט בקוד פתוח"
+  },
+  "craft": {
+    "kicker": "01 / סקירה",
+    "meta": "ניתוח משימת חלל · Rust",
+    "titleA": "ניתוח משימת חלל ·",
+    "titleB": "קוד פתוח",
+    "lede": "הדמיית מסלולי לוויין כדי לראות אילו מטרות גלויות לכל תחנת קרקע, מתי ולכמה זמן. אתה יכול גם להשתמש בסוכן AI כדי לשלוט באפליקציה.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "לוויין עובר",
+        "body": "שלב לוויינים, תחנות קרקע, חיישנים ומטרות בסימולציה אחת. חשב את ההתחלה והסוף של כל איש קשר."
+      },
+      {
+        "index": "02",
+        "title": "חישובים מאומתים",
+        "body": "SGP4 · SOFA — אנו משווים חישובי מסלול והמרות זמן עם נתוני התייחסות שפורסמו ובודקים נראות באמצעות דוגמאות שניתן לחשב ביד."
+      },
+      {
+        "index": "03",
+        "title": "ממשק אחד לכל הפקודות",
+        "body": "כל פעולה היא פקודה. התפריטים, CLI, ערוץ הבקרה של JSON ושרת MCP שולחים את אותם מזהים, כך שסוכן יכול לעשות כל דבר שאדם יכול."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / סביבת עבודה משימה",
+    "meta": "תרחיש אחד · ציר זמן אחד",
+    "title": "חקור את הסימולציה",
+    "lede": "הזז את מחוון הזמן כדי לראות כיצד המיקום של הלוויין משתנה. בחר מרווח זמן כדי לראות את זווית הגובה המקסימלית מעל האופק.",
+    "annotations": [
+      {
+        "label": "מסלול · היטל המסלול על הקרקע",
+        "body": "גרור כדי לסובב את כדור הארץ. הקו המוצק עוקב אחר מסלול ISS והקו המקווקו עוקב אחר דרכו על פני כדור הארץ."
+      },
+      {
+        "label": "העבר שידור חוזר",
+        "body": "בחר מעבר כדי לקפוץ לשיא הגובה. לחץ על הפעל כדי לעקוב אחר הטווח והגובה המשתנים."
+      },
+      {
+        "label": "הדמיית מערך לוויינים במסלול נמוך",
+        "body": "קישורים ירוקים מסמנים לוויינים בדגם של 576 לוויינים בגובה של לפחות 10 מעלות מעל האופק המקומי."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCRAFT / מעברים באזור שלך",
+      "station": "תחנת קרקע",
+      "ip": "מיקום משוער לפי כתובת IP",
+      "locating": "מאתר תחנה…",
+      "unavailable": "מיקום IP אינו זמין. הזן קואורדינטות.",
+      "latitude": "קו רוחב",
+      "longitude": "קו אורך",
+      "apply": "הגדר תחנה",
+      "cancel": "בטל",
+      "tag": "אלפא מוקדם",
+      "scenarioTab": "תרחיש",
+      "fleet": "הדמיית מערך לוויינים במסלול נמוך",
+      "visible": "לוויינים בטווח הראייה",
+      "peak": "זווית הגבהה מרבית",
+      "drag": "גרור כדי לסובב",
+      "speed": "מהירות השמעה",
+      "outside": "מתחת לסף ההגבהה",
+      "zoomIn": "התקרב",
+      "zoomOut": "זום החוצה",
+      "footprint": "אזור הכיסוי של התחנה",
+      "scenario": "תרחיש",
+      "layers": "שכבות",
+      "groundTrack": "היטל המסלול על הקרקע",
+      "accessCone": "קונוס גישה",
+      "labels": "תוויות",
+      "satellite": "ISS",
+      "satelliteMeta": "LEO · 420 ק\"מ",
+      "accessWindows": "חלונות ראייה",
+      "status": "סטטוס",
+      "elevation": "זווית הגבהה",
+      "range": "טווח",
+      "inPass": "במהלך מעבר",
+      "belowHorizon": "מתחת לאופק",
+      "nextPass": "המעבר הבא",
+      "illustrative": "מסלול להמחשה · ללא שימוש ב־SGP4",
+      "orbit": "מסלול",
+      "stationKey": "תחנה",
+      "accessKey": "גישה",
+      "utc": "UTC",
+      "day": "24 שעות",
+      "play": "הפעלת התרחיש",
+      "pause": "השהיית התרחיש",
+      "timeLabel": "שעה ביום, UTC",
+      "windowLabel": "עוברים",
+      "duration": "דקה",
+      "noWindows": "הלוויין אינו נראה היום.",
+      "stageLabel": "גלובוס אורתוגרפי להמחשה המציג את מסילת הקרקע של ISS, תחנת קרקע מקומית וגיאומטריית גישה.",
+      "reset": "אפס"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "קוד פתוח · ידע משותף",
+    "title": "החלל שייך לכולם.",
+    "lede": "אנו מפתחים כלים בקוד פתוח לניתוח משימת חלל ומפרסמים את השיטות, קוד המקור ותוצאות הבדיקה שלנו.",
+    "featuredNote": "פרויקט קוד פתוח",
+    "featuredName": "STKCraft",
+    "featuredCategory": "ניתוח משימת חלל · גיאומטריה · זמן",
+    "featuredStatus": "קוד פתוח",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "שיתוף פעולה פתוח"
+      }
+    ],
+    "seeAll": "חקור את הארגון שלנו",
+    "note": "חקור את הפרויקטים שלנו, תרום קוד או השתמש בספריות הגיאומטריה והזמן העצמאיות."
+  },
+  "principles": {
+    "kicker": "04 / עקרונות",
+    "meta": "עקרונות הנדסיים פתוחים",
+    "titleA": "העקרונות שלנו",
+    "titleB": "לפיתוח תוכנה",
+    "lede": "שיטות פתוחות, ראיות שניתן לשחזר וכלים נגישים מנחים את העבודה שלנו.",
+    "items": [
+      {
+        "index": "01",
+        "title": "קוד פתוח",
+        "body": "MIT או Apache-2.0. קרא את זה, תפרק את זה, תבנה על זה. המקור הוא המוצר, לא תצוגה מקדימה."
+      },
+      {
+        "index": "02",
+        "title": "חישובים מאומתים",
+        "body": "הפניה שפורסמה מאחורי כל שכבה מספרית. כאשר לא ניתן לאמת ערך, התשובה היא שגיאה - אף פעם לא ניחוש."
+      },
+      {
+        "index": "03",
+        "title": "יישומים מקוריים",
+        "body": "יישום שולחן העבודה מורכב ישירות מקוד המקור ללא דפדפן מוטבע."
+      },
+      {
+        "index": "04",
+        "title": "תמיכה בסוכן AI",
+        "body": "כל פעולת משתמש היא פקודה. ערוץ הבקרה של CLI, JSON ושרת MCP מגיעים לאותו מנוע שאדם מגיע אליו."
+      },
+      {
+        "index": "05",
+        "title": "התרחיש שלך, המכונה שלך",
+        "body": "קבצים מקומיים. אין טלמטריה, אין שרת רישיון, אין ענן הלוך ושוב בינך לבין העבודה שלך."
+      },
+      {
+        "index": "06",
+        "title": "בכל מקום",
+        "body": "macOS, Windows, Linux, FreeBSD והדפדפן באמצעות WebAssembly - בסיס קוד Rust אחד, ללא פלטפורמה סוג ב'."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / סטטוס",
+    "meta": "אלפא מוקדם · פיתוח פעיל",
+    "titleA": "מצב פיתוח",
+    "titleB": "ותוצאות הבדיקה",
+    "lede": "זוהי גרסה מוקדמת. אנו בודקים תכונות קיימות מול נתוני התייחסות שפורסמו ומתעדים תכונות מתוכננות במפת הדרכים של הפרויקט.",
+    "shippedTitle": "תכונות זמינות",
+    "nextTitle": "בתהליך",
+    "shipped": [
+      "סולמות זמן מוקלדים, שניות קפיצות ותאריכים ג'וליאניים בשני חלקים",
+      "SGP4 / SDP4 · AIAA — חישובי מסלול נבדקו מול נתוני ייחוס",
+      "SOFA — מערכות קואורדינטות וסיבובים נבדקו מול ערכי ייחוס",
+      "נראות לוויינים מתחנות קרקע",
+      "מסמך תרחיש, רישום פקודות ו-CLI",
+      "נקודת מבט תלת מימדית וחלון מקורי",
+      "אפאמרידים, כוכבי לכת וירחים מגרעינים מאומתים",
+      "שרת MCP, כישורים ומשטח דגם",
+      "חיישנים, מטרות ומרווחי מגע",
+      "CCSDS ו-NAIF קורפוסים, ניתן לחיפוש במצב לא מקוון"
+    ],
+    "next": [
+      "הצג יעדים על הגלובוס",
+      "הפקודות החדשות ביותר בחלון",
+      "ניתוח כיסוי על גבי רשת או מצולע",
+      "ציר זמן לתרחישים מרובי לוויינים",
+      "חנות הרחבות ותרחישי צוות"
+    ],
+    "calloutTitle": "קוד המקור זמין. מתקינים מגיעים מאוחר יותר.",
+    "calloutBody": "בנה STKCraft מהמקור היום, קרא את מפת הדרכים, או עקוב אחר מהדורות ב- GitHub. המתקינים הראשונים יופיעו שם.",
+    "calloutLink": "קוד מקור",
+    "releasesLink": "צפו במהדורות",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "אין טלמטריה",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / התחל",
+    "meta": "קוד פתוח · חינם",
+    "titleA": "הצטרפו",
+    "titleB": "לקהילה שלנו",
+    "lede": "חקור את קוד המקור, עקוב אחר הפיתוח ותרום לפרויקט.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "קוד מקור",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "גרסה מוקדמת זו אינה שלמה. עיין במפת הדרכים לתכונות מתוכננות."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — תוכנה חינמית וקוד פתוח לניתוח משימת חלל.",
+    "columns": [
+      {
+        "title": "סקירה",
+        "links": [
+          {
+            "label": "מה זה",
+            "href": "#craft"
+          },
+          {
+            "label": "סביבת עבודה",
+            "href": "#workspace"
+          },
+          {
+            "label": "פתח את GeoCalc",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "מקור GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "מודול זמן",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "עקרונות",
+            "href": "#principles"
+          },
+          {
+            "label": "סטטוס",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "פרויקטים פתוחים",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "זהות חזותית",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "משאבים",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "משחרר",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "מפת דרכים",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "קהילה",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · תורמים",
+    "license": "MIT / Apache-2.0",
+    "free": "חינם וקוד פתוח",
+    "trademark": "קוד המקור ומשאבי צד שלישי כפופים לרישיונות המתאימים שלהם."
+  }
+}

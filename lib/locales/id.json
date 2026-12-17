@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — Analisis misi luar angkasa · Sumber terbuka",
+    "description": "STKCraft adalah perangkat lunak sumber terbuka untuk analisis misi antariksa. Susun skenario dengan satelit, stasiun bumi, sensor, dan target. Hitung pergerakan orbit untuk mengetahui secara tepat kapan dan berapa lama satu objek dapat melihat objek lain.",
+    "ogTitle": "STKCraft — Kapan satelit terlihat?",
+    "ogDescription": "STKCraft adalah perangkat lunak sumber terbuka untuk analisis misi antariksa. Susun skenario dengan satelit, stasiun bumi, sensor, dan target. Hitung pergerakan orbit untuk mengetahui secara tepat kapan dan berapa lama satu objek dapat melihat objek lain."
+  },
+  "nav": {
+    "craft": "Tentang",
+    "workspace": "Ruang kerja",
+    "modules": "Modul",
+    "family": "spacelibre",
+    "principles": "Prinsip",
+    "status": "Status",
+    "start": "Mulai",
+    "source": "GitHub",
+    "menu": "Buka menunya",
+    "close": "Tutup menunya",
+    "primary": "Utama",
+    "sections": "Bagian",
+    "skip": "Lewati ke konten"
+  },
+  "modules": {
+    "kicker": "Modul",
+    "meta": "GeoCalc · Rust",
+    "title": "Dari waktu ke geometri.",
+    "lede": "Gunakan GeoCalc online untuk menghitung waktu dan geometri, atau integrasikan kedua perpustakaan ke dalam perangkat lunak Anda.",
+    "open": "Buka GeoCalc",
+    "source": "Kode sumber",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "Ruang kerja online + perpustakaan geometri",
+        "description": "Jelajahi geometri tata surya, vektor keadaan, dan pencarian peristiwa di ruang kerja interaktif yang didukung oleh kernel SPICE lokal. Termasuk konversi waktu dan referensi API.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "Perpustakaan waktu · Terintegrasi dalam GeoCalc",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · Konversi skala waktu dan pembacaan jam pesawat ruang angkasa langsung di aplikasi atau integrasikan perpustakaan ke dalam perangkat lunak Anda.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "Bahasa",
+    "languageShort": "ID",
+    "themeLight": "Beralih ke tema terang",
+    "themeDark": "Beralih ke tema gelap",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "Analisis misi luar angkasa · Sumber terbuka",
+    "wordmark": "STKCRAFT",
+    "title": "Kapan satelit terlihat?",
+    "lede": "STKCraft adalah perangkat lunak sumber terbuka untuk analisis misi antariksa. Susun skenario dengan satelit, stasiun bumi, sensor, dan target. Hitung pergerakan orbit untuk mengetahui secara tepat kapan dan berapa lama satu objek dapat melihat objek lain.",
+    "primary": "Jelajahi STKCraft",
+    "secondary": "Kode sumber",
+    "meta": "Rust · Alfa awal · Tidak ada langganan",
+    "by": "spacelibre · Sebuah proyek sumber terbuka"
+  },
+  "craft": {
+    "kicker": "01 / Tentang",
+    "meta": "Analisis misi luar angkasa · Rust",
+    "titleA": "Analisis misi luar angkasa ·",
+    "titleB": "Sumber terbuka",
+    "lede": "Simulasikan orbit satelit untuk melihat target mana yang terlihat oleh setiap stasiun bumi, kapan dan untuk berapa lama. Anda juga dapat menggunakan agen AI untuk mengontrol aplikasi.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Lintasan satelit",
+        "body": "Gabungkan satelit, stasiun bumi, sensor, dan target dalam satu simulasi. Hitung awal dan akhir setiap kontak."
+      },
+      {
+        "index": "02",
+        "title": "Perhitungan terverifikasi",
+        "body": "SGP4 · SOFA — Kami membandingkan penghitungan orbital dan konversi waktu dengan data referensi yang dipublikasikan dan memeriksa visibilitas menggunakan contoh yang dapat dihitung dengan tangan."
+      },
+      {
+        "index": "03",
+        "title": "Satu antarmuka untuk semua perintah",
+        "body": "Setiap tindakan adalah sebuah perintah. Menu, CLI, saluran kontrol JSON, dan server MCP mengirimkan id yang sama, sehingga agen dapat melakukan apa pun yang dapat dilakukan seseorang."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / Ruang kerja misi",
+    "meta": "Satu skenario · Satu garis waktu",
+    "title": "Jelajahi simulasi",
+    "lede": "Gerakkan penggeser waktu untuk melihat perubahan posisi satelit. Pilih interval waktu untuk melihat sudut ketinggian maksimum di atas cakrawala.",
+    "annotations": [
+      {
+        "label": "mengorbit · Jejak di permukaan bumi",
+        "body": "Seret untuk memutar Bumi. Garis padat mengikuti orbit ISS dan garis putus-putus menelusuri jalurnya di Bumi."
+      },
+      {
+        "label": "Lewati pemutaran ulang",
+        "body": "Pilih izin untuk melompat ke ketinggian puncak. Tekan putar untuk mengikuti perubahan rentang dan ketinggian."
+      },
+      {
+        "label": "Simulasi konstelasi LEO",
+        "body": "Tautan hijau menandai satelit dalam model 576 satelit setidaknya 10° di atas cakrawala lokal."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCraft / Lintasan di atas stasiun",
+      "station": "Stasiun bumi",
+      "ip": "Perkiraan dari IP",
+      "locating": "Menemukan stasiun…",
+      "unavailable": "Lokasi IP tidak tersedia. Masukkan koordinat.",
+      "latitude": "Lintang",
+      "longitude": "Garis bujur",
+      "apply": "Tetapkan stasiun",
+      "cancel": "Batalkan",
+      "tag": "Alfa awal",
+      "scenarioTab": "Skenario",
+      "fleet": "Simulasi konstelasi LEO",
+      "visible": "Satelit terlihat",
+      "peak": "Elevasi maksimum",
+      "drag": "Seret untuk memutar",
+      "speed": "Kecepatan pemutaran",
+      "outside": "Di bawah batas elevasi",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "footprint": "Cakupan stasiun",
+      "scenario": "Skenario",
+      "layers": "Lapisan",
+      "groundTrack": "Jejak di permukaan bumi",
+      "accessCone": "Akses kerucut",
+      "labels": "Label",
+      "satellite": "ISS",
+      "satelliteMeta": "LEO · 420 km",
+      "accessWindows": "Jendela akses",
+      "status": "Status",
+      "elevation": "Elevasi",
+      "range": "Jarak",
+      "inPass": "Sedang melintas",
+      "belowHorizon": "Di bawah cakrawala",
+      "nextPass": "Lintasan berikutnya",
+      "illustrative": "Ilustrasi orbit · Tanpa SGP4",
+      "orbit": "mengorbit",
+      "stationKey": "Stasiun",
+      "accessKey": "Akses",
+      "utc": "UTC",
+      "day": "24 jam",
+      "play": "Putar skenario",
+      "pause": "Jeda skenario",
+      "timeLabel": "Waktu hari ini, UTC",
+      "windowLabel": "Lulus",
+      "duration": "menit",
+      "noWindows": "Satelit tidak terlihat hari ini.",
+      "stageLabel": "Bola dunia ortografik ilustratif yang menunjukkan jalur bumi ISS, stasiun bumi lokal, dan geometri akses.",
+      "reset": "Setel ulang"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "Sumber terbuka · Berbagi pengetahuan",
+    "title": "Ruang adalah milik semua orang.",
+    "lede": "Kami mengembangkan alat sumber terbuka untuk analisis misi luar angkasa dan mempublikasikan metode, kode sumber, dan hasil pengujian kami.",
+    "featuredNote": "Proyek sumber terbuka",
+    "featuredName": "STKCraft",
+    "featuredCategory": "Analisis misi luar angkasa · Geometri · Waktu",
+    "featuredStatus": "Sumber terbuka",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "Kolaborasi terbuka"
+      }
+    ],
+    "seeAll": "Jelajahi organisasi kami",
+    "note": "Jelajahi proyek kami, sumbangkan kode, atau gunakan perpustakaan geometri dan waktu independen."
+  },
+  "principles": {
+    "kicker": "04 / Prinsip",
+    "meta": "Prinsip rekayasa terbuka",
+    "titleA": "Prinsip kami",
+    "titleB": "untuk pengembangan perangkat lunak",
+    "lede": "Metode terbuka, bukti yang dapat direproduksi, dan alat yang dapat diakses memandu pekerjaan kami.",
+    "items": [
+      {
+        "index": "01",
+        "title": "Sumber terbuka",
+        "body": "MIT atau Apache-2.0. Bacalah, buatlah cabang, kembangkanlah. Sumbernya adalah produknya, bukan pratinjaunya."
+      },
+      {
+        "index": "02",
+        "title": "Perhitungan terverifikasi",
+        "body": "Referensi yang dipublikasikan di balik setiap lapisan numerik. Ketika suatu nilai tidak dapat diverifikasi, jawabannya adalah kesalahan — tidak pernah bisa ditebak."
+      },
+      {
+        "index": "03",
+        "title": "Aplikasi asli",
+        "body": "Aplikasi desktop dikompilasi langsung dari kode sumber tanpa browser yang tertanam."
+      },
+      {
+        "index": "04",
+        "title": "Dukungan agen AI",
+        "body": "Setiap tindakan pengguna adalah sebuah perintah. CLI, saluran kontrol JSON, dan server MCP menjangkau mesin yang sama dengan yang dimiliki seseorang."
+      },
+      {
+        "index": "05",
+        "title": "Skenario Anda, mesin Anda",
+        "body": "File lokal. Tanpa telemetri, tanpa server lisensi, tanpa cloud bolak-balik antara Anda dan pekerjaan Anda."
+      },
+      {
+        "index": "06",
+        "title": "Dimana-mana",
+        "body": "macOS, Windows, Linux, FreeBSD dan browser melalui WebAssembly — satu basis kode Rust, tanpa platform kelas dua."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / Status",
+    "meta": "Alfa awal · Perkembangan aktif",
+    "titleA": "Status perkembangan",
+    "titleB": "dan hasil tes",
+    "lede": "Ini adalah versi awal. Kami menguji fitur-fitur yang ada berdasarkan data referensi yang dipublikasikan dan mendokumentasikan fitur-fitur yang direncanakan dalam peta jalan proyek.",
+    "shippedTitle": "Fitur yang tersedia",
+    "nextTitle": "Sedang berlangsung",
+    "shipped": [
+      "Skala waktu yang diketik, detik kabisat, dan dua bagian tanggal Julian",
+      "SGP4 / SDP4 · AIAA — Perhitungan orbit diperiksa berdasarkan data referensi",
+      "SOFA — Sistem koordinat dan rotasi diperiksa berdasarkan nilai referensi",
+      "Visibilitas satelit dari stasiun bumi",
+      "Dokumen skenario, registri perintah, dan CLI",
+      "Area pandang 3D dan jendela asli",
+      "Ephemerides, planet dan bulan dari inti terverifikasi",
+      "Server MCP, keterampilan, dan permukaan model",
+      "Sensor, target, dan interval kontak",
+      "CCSDS dan NAIF corpora, dapat dicari secara offline"
+    ],
+    "next": [
+      "Tampilkan target di dunia",
+      "Perintah terbaru di jendela",
+      "Analisis cakupan pada grid atau poligon",
+      "Garis waktu untuk skenario multi-satelit",
+      "Penyimpanan ekstensi dan skenario tim"
+    ],
+    "calloutTitle": "Kode sumber tersedia. Pemasang akan datang nanti.",
+    "calloutBody": "Bangun STKCraft dari sumber sekarang, baca peta jalan, atau ikuti rilis di GitHub. Pemasang pertama akan muncul di sana.",
+    "calloutLink": "Kode sumber",
+    "releasesLink": "Tonton rilis",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "Tidak ada telemetri",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / Memulai",
+    "meta": "Sumber terbuka · Gratis",
+    "titleA": "Bergabunglah dengan",
+    "titleB": "komunitas kami",
+    "lede": "Jelajahi kode sumber, ikuti pengembangan, dan berkontribusi pada proyek.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "Kode sumber",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "Versi awal ini belum lengkap. Lihat peta jalan untuk fitur yang direncanakan."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — Perangkat lunak gratis dan sumber terbuka untuk analisis misi luar angkasa.",
+    "columns": [
+      {
+        "title": "Tentang",
+        "links": [
+          {
+            "label": "Apa itu",
+            "href": "#craft"
+          },
+          {
+            "label": "Ruang kerja",
+            "href": "#workspace"
+          },
+          {
+            "label": "Buka GeoCalc",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "Sumber GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "Modul waktu",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Prinsip",
+            "href": "#principles"
+          },
+          {
+            "label": "Status",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "Buka proyek",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Identitas visual",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "Sumber daya",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "Rilis",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "Peta jalan",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "Komunitas",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · Kontributor",
+    "license": "MIT / Apache-2.0",
+    "free": "Gratis dan sumber terbuka",
+    "trademark": "Kode sumber dan sumber daya pihak ketiga tunduk pada lisensinya masing-masing."
+  }
+}

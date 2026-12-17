@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "title": "STKCraft — Uzay görevi analizi · Açık kaynak",
+    "description": "STKCraft, uzay görevlerini analiz etmek için geliştirilmiş açık kaynaklı bir araçtır. Uydular, yer istasyonları, sensörler ve hedeflerle bir senaryo oluşturun. Yörüngeleri hesaplayarak hangi nesnenin diğerini tam olarak ne zaman ve ne kadar süreyle görebileceğini öğrenin.",
+    "ogTitle": "STKCraft — Uydu ne zaman görünecek?",
+    "ogDescription": "STKCraft, uzay görevlerini analiz etmek için geliştirilmiş açık kaynaklı bir araçtır. Uydular, yer istasyonları, sensörler ve hedeflerle bir senaryo oluşturun. Yörüngeleri hesaplayarak hangi nesnenin diğerini tam olarak ne zaman ve ne kadar süreyle görebileceğini öğrenin."
+  },
+  "nav": {
+    "craft": "Tanıtım",
+    "workspace": "Çalışma alanı",
+    "modules": "Modüller",
+    "family": "spacelibre",
+    "principles": "İlkeler",
+    "status": "Durum",
+    "start": "Başlayın",
+    "source": "GitHub",
+    "menu": "Menüyü aç",
+    "close": "Menüyü kapat",
+    "primary": "Birincil",
+    "sections": "Bölümler",
+    "skip": "İçeriğe atla"
+  },
+  "modules": {
+    "kicker": "Modüller",
+    "meta": "GeoCalc · Rust",
+    "title": "Zamandan geometriye.",
+    "lede": "Zamanı ve geometriyi hesaplamak için GeoCalc'ı çevrimiçi kullanın veya iki kitaplığı yazılımınıza entegre edin.",
+    "open": "GeoCalc'ı açın",
+    "source": "Kaynak kodu",
+    "items": [
+      {
+        "name": "STKCraft GeoCalc",
+        "kind": "Çevrimiçi çalışma alanı + geometri kütüphanesi",
+        "description": "Yerel SPICE çekirdekleri tarafından desteklenen etkileşimli bir çalışma alanında güneş sistemi geometrisini, durum vektörlerini ve olay aramalarını keşfedin. Zaman dönüşümü ve bir API referansı içerir.",
+        "online": true,
+        "source": "https://github.com/spacelibres/STKCraft-Geocalc"
+      },
+      {
+        "name": "STKCraft-time",
+        "kind": "Zaman kütüphanesi · GeoCalc'a entegre",
+        "description": "UTC, TAI, TT, TDB/ET, GPS, UT1 · Zaman ölçeklerini ve uzay aracı saat okumalarını doğrudan uygulamada dönüştürün veya kitaplığı yazılımınıza entegre edin.",
+        "online": false,
+        "source": "https://github.com/spacelibres/STKCraft-time"
+      }
+    ]
+  },
+  "header": {
+    "language": "Dil",
+    "languageShort": "TR",
+    "themeLight": "Açık temaya geç",
+    "themeDark": "Koyu temaya geç",
+    "github": "GitHub"
+  },
+  "hero": {
+    "eyebrow": "Uzay görevi analizi · Açık kaynak",
+    "wordmark": "STKCRAFT",
+    "title": "Uydu ne zaman görünecek?",
+    "lede": "STKCraft, uzay görevlerini analiz etmek için geliştirilmiş açık kaynaklı bir araçtır. Uydular, yer istasyonları, sensörler ve hedeflerle bir senaryo oluşturun. Yörüngeleri hesaplayarak hangi nesnenin diğerini tam olarak ne zaman ve ne kadar süreyle görebileceğini öğrenin.",
+    "primary": "STKCraft’ı keşfedin",
+    "secondary": "Kaynak kodu",
+    "meta": "Rust · Erken alfa · Abonelik yok",
+    "by": "spacelibre · Açık kaynaklı bir proje"
+  },
+  "craft": {
+    "kicker": "01 / Tanıtım",
+    "meta": "Uzay görevi analizi · Rust",
+    "titleA": "Uzay görevi analizi ·",
+    "titleB": "Açık kaynak",
+    "lede": "Hangi hedeflerin her yer istasyonu tarafından ne zaman ve ne kadar süreyle görülebileceğini görmek için uydu yörüngelerini simüle edin. Uygulamayı kontrol etmek için bir AI aracısını da kullanabilirsiniz.",
+    "cards": [
+      {
+        "index": "01",
+        "title": "Uydu geçişleri",
+        "body": "Uyduları, yer istasyonlarını, sensörleri ve hedefleri tek bir simülasyonda birleştirin. Her temasın başlangıcını ve bitişini hesaplayın."
+      },
+      {
+        "index": "02",
+        "title": "Doğrulanmış hesaplamalar",
+        "body": "SGP4 · SOFA — Yörünge hesaplamalarını ve zaman dönüşümlerini yayınlanmış referans verileriyle karşılaştırıyoruz ve elle hesaplanabilen örnekleri kullanarak görünürlüğü kontrol ediyoruz."
+      },
+      {
+        "index": "03",
+        "title": "Tüm komutlar için tek arayüz",
+        "body": "Her eylem bir emirdir. Menüler, CLI, JSON kontrol kanalı ve MCP sunucusu aynı kimlikleri gönderir, böylece bir aracı, bir kişinin yapabileceği her şeyi yapabilir."
+      }
+    ]
+  },
+  "workspace": {
+    "kicker": "02 / Görev çalışma alanı",
+    "meta": "Tek senaryo · Tek zaman çizelgesi",
+    "title": "Simülasyonu keşfedin",
+    "lede": "Uydunun konumunun nasıl değiştiğini görmek için zaman kaydırıcısını hareket ettirin. Ufuk üzerindeki maksimum yükseklik açısını görmek için bir zaman aralığı seçin.",
+    "annotations": [
+      {
+        "label": "Yörünge · Yer izi",
+        "body": "Dünya'yı döndürmek için sürükleyin. Kesintisiz çizgi ISS yörüngesini takip ediyor ve kesikli çizgi Dünya üzerindeki yolunu izliyor."
+      },
+      {
+        "label": "Geçiş tekrarı",
+        "body": "Zirve yüksekliğine atlamak için bir geçiş seçin. Değişen aralığı ve yüksekliği takip etmek için oynat tuşuna basın."
+      },
+      {
+        "label": "LEO takımuydu simülasyonu",
+        "body": "Yeşil bağlantılar, 576 uydu modelindeki uyduları yerel ufkun en az 10° yukarısında işaretler."
+      }
+    ],
+    "console": {
+      "windowTitle": "STKCraft / İstasyon üzerindeki geçişler",
+      "station": "Yer istasyonu",
+      "ip": "IP’ye göre yaklaşık konum",
+      "locating": "İstasyonun konumu…",
+      "unavailable": "IP konumu kullanılamıyor. Koordinatları girin.",
+      "latitude": "Enlem",
+      "longitude": "Boylam",
+      "apply": "İstasyonu ayarla",
+      "cancel": "İptal",
+      "tag": "Erken alfa",
+      "scenarioTab": "Senaryo",
+      "fleet": "LEO takımuydu simülasyonu",
+      "visible": "Görünür uydular",
+      "peak": "En yüksek yükseliş açısı",
+      "drag": "Döndürmek için sürükleyin",
+      "speed": "Oynatma hızı",
+      "outside": "Açı sınırının altında",
+      "zoomIn": "Yakınlaştır",
+      "zoomOut": "Uzaklaştır",
+      "footprint": "İstasyon kapsama alanı",
+      "scenario": "Senaryo",
+      "layers": "Katmanlar",
+      "groundTrack": "Yer izi",
+      "accessCone": "Erişim konisi",
+      "labels": "Etiketler",
+      "satellite": "ISS",
+      "satelliteMeta": "LEO · 420 km",
+      "accessWindows": "Erişim aralıkları",
+      "status": "Durum",
+      "elevation": "Yükseliş açısı",
+      "range": "Mesafe",
+      "inPass": "Geçiş sürüyor",
+      "belowHorizon": "Ufkun altında",
+      "nextPass": "Sonraki geçiş",
+      "illustrative": "Temsilî yörünge · SGP4 kullanılmadı",
+      "orbit": "Yörünge",
+      "stationKey": "İstasyon",
+      "accessKey": "Erişim",
+      "utc": "UTC",
+      "day": "24 saat",
+      "play": "Senaryoyu oynat",
+      "pause": "Senaryoyu duraklat",
+      "timeLabel": "Günün saati, UTC",
+      "windowLabel": "Geçmek",
+      "duration": "dk.",
+      "noWindows": "Uydu bugün görünmüyor.",
+      "stageLabel": "ISS yer yolunu, yerel yer istasyonunu ve erişim geometrisini gösteren açıklayıcı ortografik küre.",
+      "reset": "Sıfırla"
+    }
+  },
+  "family": {
+    "kicker": "03 / spacelibre",
+    "meta": "Açık kaynak · Paylaşılan bilgi",
+    "title": "Uzay herkese aittir.",
+    "lede": "Uzay görevi analizi için açık kaynaklı araçlar geliştiriyor ve yöntemlerimizi, kaynak kodlarımızı ve test sonuçlarımızı yayınlıyoruz.",
+    "featuredNote": "Açık kaynaklı proje",
+    "featuredName": "STKCraft",
+    "featuredCategory": "Uzay görevi analizi · Geometri · Zaman",
+    "featuredStatus": "Açık kaynak",
+    "apps": [
+      {
+        "name": "spacelibre",
+        "category": "Açık işbirliği"
+      }
+    ],
+    "seeAll": "Kuruluşumuzu keşfedin",
+    "note": "Projelerimizi keşfedin, kodlara katkıda bulunun veya bağımsız geometri ve zaman kitaplıklarını kullanın."
+  },
+  "principles": {
+    "kicker": "04 / İlkeler",
+    "meta": "Açık mühendislik ilkeleri",
+    "titleA": "Yazılım geliştirme",
+    "titleB": "ilkelerimiz",
+    "lede": "Açık yöntemler, tekrarlanabilir kanıtlar ve erişilebilir araçlar çalışmalarımıza rehberlik etmektedir.",
+    "items": [
+      {
+        "index": "01",
+        "title": "Açık kaynak",
+        "body": "MIT veya Apache-2.0. Okuyun, çatallayın, üzerine inşa edin. Kaynak üründür, önizleme değil."
+      },
+      {
+        "index": "02",
+        "title": "Doğrulanmış hesaplamalar",
+        "body": "Her sayısal katmanın arkasında yayınlanmış bir referans. Bir değer doğrulanamadığında cevap bir hatadır; asla bir tahmin değildir."
+      },
+      {
+        "index": "03",
+        "title": "Yerel uygulamalar",
+        "body": "Masaüstü uygulaması, yerleşik bir tarayıcı olmadan doğrudan kaynak kodundan derlenir."
+      },
+      {
+        "index": "04",
+        "title": "Yapay zeka aracısı desteği",
+        "body": "Her kullanıcı eylemi bir komuttur. CLI, JSON kontrol kanalı ve MCP sunucusu, kişinin ulaştığı motora ulaşır."
+      },
+      {
+        "index": "05",
+        "title": "Sizin senaryonuz, sizin makineniz",
+        "body": "Yerel dosyalar. Telemetri yok, lisans sunucusu yok, sizinle işiniz arasında bulut gidiş-dönüş yok."
+      },
+      {
+        "index": "06",
+        "title": "Her yerde",
+        "body": "macOS, Windows, Linux, FreeBSD ve WebAssembly aracılığıyla tarayıcı — tek bir Rust kod tabanı, ikinci sınıf platform yok."
+      }
+    ]
+  },
+  "status": {
+    "kicker": "05 / Durum",
+    "meta": "Erken alfa · Aktif gelişim",
+    "titleA": "Geliştirme durumu",
+    "titleB": "ve test sonuçları",
+    "lede": "Bu erken bir versiyondur. Mevcut özellikleri yayınlanmış referans verilere göre test ediyoruz ve planlanan özellikleri proje yol haritasında belgeliyoruz.",
+    "shippedTitle": "Mevcut özellikler",
+    "nextTitle": "Devam ediyor",
+    "shipped": [
+      "Yazılan zaman ölçekleri, artık saniyeler ve iki parçalı Jülyen tarihleri",
+      "SGP4 / SDP4 · AIAA — Yörünge hesaplamaları referans verilerine göre kontrol edildi",
+      "SOFA — Referans değerlerine göre kontrol edilen koordinat sistemleri ve rotasyonlar",
+      "Uyduların yer istasyonlarından görünürlüğü",
+      "Senaryo belgesi, komut kaydı ve CLI",
+      "3D görünüm ve yerel pencere",
+      "Doğrulanmış çekirdeklerden efemeridler, gezegenler ve aylar",
+      "MCP sunucusu, beceriler ve model yüzeyi",
+      "Sensörler, hedefler ve temas aralıkları",
+      "CCSDS ve NAIF derlemleri, çevrimdışı aranabilir"
+    ],
+    "next": [
+      "Hedefleri dünya üzerinde göster",
+      "Penceredeki en yeni komutlar",
+      "Bir ızgara veya çokgen üzerinde kapsam analizi",
+      "Çoklu uydu senaryoları için zaman çizelgesi",
+      "Uzantı deposu ve ekip senaryoları"
+    ],
+    "calloutTitle": "Kaynak kodu mevcuttur. Kurulumcular daha sonra gelecek.",
+    "calloutBody": "STKCraft'ı bugün kaynaktan oluşturun, yol haritasını okuyun veya GitHub'daki sürümleri takip edin. İlk yükleyiciler orada görünecek.",
+    "calloutLink": "Kaynak kodu",
+    "releasesLink": "Yayınları izle",
+    "evidence": [
+      "MIT / Apache-2.0",
+      "Rust",
+      "Telemetri yok",
+      "macOS · Windows · Linux · Web"
+    ]
+  },
+  "start": {
+    "kicker": "06 / Başlayın",
+    "meta": "Açık kaynak · Ücretsiz",
+    "titleA": "Topluluğumuza",
+    "titleB": "katılın",
+    "lede": "Kaynak kodunu keşfedin, gelişimi takip edin ve projeye katkıda bulunun.",
+    "github": "★ GitHub",
+    "discord": "GitHub Discussions",
+    "source": "Kaynak kodu",
+    "code": "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
+    "footnote": "Bu erken versiyon eksik. Planlanan özellikler için yol haritasına bakın."
+  },
+  "footer": {
+    "blurb": "spacelibre · Rust — Uzay görevi analizi için ücretsiz ve açık kaynaklı yazılım.",
+    "columns": [
+      {
+        "title": "Tanıtım",
+        "links": [
+          {
+            "label": "Bu ne",
+            "href": "#craft"
+          },
+          {
+            "label": "Çalışma alanı",
+            "href": "#workspace"
+          },
+          {
+            "label": "GeoCalc'ı açın",
+            "href": "https://geocalc.stkcraft.com/"
+          },
+          {
+            "label": "GeoCalc kaynağı",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "Zaman modülü",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "İlkeler",
+            "href": "#principles"
+          },
+          {
+            "label": "Durum",
+            "href": "#status"
+          }
+        ]
+      },
+      {
+        "title": "spacelibre",
+        "links": [
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "Projeleri aç",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GeoCalc",
+            "href": "https://github.com/spacelibres/STKCraft-Geocalc"
+          },
+          {
+            "label": "STKCraft-time",
+            "href": "https://github.com/spacelibres/STKCraft-time"
+          },
+          {
+            "label": "Görsel kimlik",
+            "href": "https://vi.spacelibre.cn"
+          }
+        ]
+      },
+      {
+        "title": "Kaynaklar",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres/STKCraft"
+          },
+          {
+            "label": "Bültenler",
+            "href": "https://github.com/spacelibres/STKCraft/releases"
+          },
+          {
+            "label": "README",
+            "href": "https://github.com/spacelibres/STKCraft#readme"
+          },
+          {
+            "label": "Yol Haritası",
+            "href": "https://github.com/spacelibres/STKCraft/blob/main/ROADMAP.md"
+          }
+        ]
+      },
+      {
+        "title": "Topluluk",
+        "links": [
+          {
+            "label": "GitHub Discussions",
+            "href": "https://github.com/spacelibres/STKCraft/discussions"
+          },
+          {
+            "label": "spacelibre",
+            "href": "https://github.com/spacelibres"
+          },
+          {
+            "label": "GitHub",
+            "href": "https://github.com/spacelibres"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 STKCraft · Katkıda Bulunanlar",
+    "license": "MIT / Apache-2.0",
+    "free": "Ücretsiz ve açık kaynak",
+    "trademark": "Kaynak kodu ve üçüncü taraf kaynakları ilgili lisanslara tabidir."
+  }
+}

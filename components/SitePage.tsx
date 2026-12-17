@@ -1,3 +1,4 @@
+import languages from "@/lib/languages.json";
 import type { Lang, SiteContent } from "@/lib/content";
 import { content } from "@/lib/content";
 import { Header } from "./Header";
@@ -68,7 +69,7 @@ export function SitePage({ lang }: { lang: Lang }) {
       <Sprite />
       <Header lang={lang} nav={c.nav} header={c.header} />
       <main id="main">
-        <Hero hero={c.hero} />
+        <Hero scroll={languages[lang].scroll} hero={c.hero} />
         <CraftSection craft={c.craft} />
         <WorkspaceSection workspace={c.workspace} />
         <ModulesSection modules={c.modules} />
@@ -92,7 +93,7 @@ export function SitePage({ lang }: { lang: Lang }) {
           aria: c.nav.sections,
         }}
       />
-      <Ruler />
+      <Ruler label={languages[lang].scroll} />
       <RevealController />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </>

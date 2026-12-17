@@ -22,7 +22,7 @@
 
 The official website for STKCraft, a spacelibre open-source space mission analysis
 project. Visual standards: https://vi.spacelibre.cn, source: https://github.com/spacelibres/vi.
-The site supports English, Simplified Chinese, Japanese and French, with light
+The site supports 22 languages listed in `lib/languages.json`, with light
 and dark themes and official spacelibre vector artwork.
 
 ## About
@@ -47,7 +47,7 @@ A single-page, bilingual product site with:
 - the spacelibre organization, shared engineering standards and contribution links;
 - an honest early-alpha status and roadmap;
 - private, root-only unique-IP visitor statistics (never exposed on the site);
-- English at `/`, Chinese at `/zh/`;
+- English at `/`, Simplified Chinese at `/zh/`, Traditional Chinese at `/zh-TW/` and 19 other localized routes;
 - light and dark themes, following the system preference and remembering a manual choice;
 - a static export deployed to a VPS and refreshed by GitHub webhook.
 
@@ -100,7 +100,7 @@ pnpm check:version
 app/
   layout.tsx            root document, fonts, metadata, theme boot script
   page.tsx              English landing page and metadata
-  zh/page.tsx           Chinese landing page and metadata
+  [lang]/page.tsx       localized static pages and metadata
   not-found.tsx         404
   icon.png              favicon / app icon (the albatross mark)
   fonts/                self-hosted WOFF2 files
@@ -113,7 +113,7 @@ components/
   MissionConsole.tsx    interactive illustrative workspace
   ...                   one component per section
 lib/
-  content.ts            English and Chinese copy, typed
+  content.ts            typed website copy and locale imports
   land.ts               Natural Earth 110m land, public domain
 styles/
   base.css              tokens, reset, typography, Chinese overrides
@@ -216,7 +216,7 @@ shell is only the one-time bootstrap/deploy glue.
 Signed GitHub webhooks trigger main-site, GeoCalc and time updates. Scheduled
 polling is disabled. See [automatic update operations](deploy/auto-update/README.md).
 
-GeoCalc runs independently at <https://geocalc.stkcraft.com/>. Both home-page
+GeoCalc runs independently at <https://geocalc.stkcraft.com/>. All home-page
 languages link to it and to the GeoCalc and STKCraft-time module repositories.
 See [the GeoCalc operations guide](deploy/geocalc/README.md) for its dedicated
 native build, pinned kernels, service limits and proxy configuration.

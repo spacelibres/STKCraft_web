@@ -28,3 +28,24 @@ html[data-theme="dark"]{--bg:var(--vi-deep);--bg-raised:#152638;--bg-sunken:#081
 .vi-mark img{height:auto;}.site-header__brand .vi-mark img{width:28px;height:28px;}
 
 .console{--console-bg:var(--vi-deep);--console-panel:#152638;--console-line:#354B61;--console-ink:#F1F5F9;--console-muted:#BDCADA;--console-faint:#ABBED1;}
+/* Preserve left-to-right scientific readouts and command examples. */
+html[dir=rtl] .site-header__tools {margin-left:0;margin-right:auto}
+.code-block,.readout,.console__timeline,.windows,.metrics b,.earth-credit,.ruler,.site-header__brand,.hero__wordmark {direction:ltr;unicode-bidi:isolate}
+.code-block {text-align:left}
+html[dir=rtl] .telemetry header:has(+ h4) {direction:ltr}
+html:is([dir=rtl],:lang(hi),:lang(th)) :is(h1,h2,h3,.mono,.site-nav a,.button,.layer) {letter-spacing:normal;line-height:1.4}
+html:is([dir=rtl],:lang(hi),:lang(th)) .mono {font-family:Arial,sans-serif}
+.site-header__tools {min-width:0}
+.language-select {min-width:0}
+.section :is(h2,h3,.button,.mono),.site-footer,.layer,.console__bar {overflow-wrap:anywhere}
+.layer {min-width:0}
+.layer i {flex:none}
+.fleet-count {max-width:calc(100% - 148px)}
+@media(min-width:1101px) and (max-width:1360px) {
+ .site-nav a {padding-inline:9px;letter-spacing:.03em}
+}
+@media(max-width:600px) {
+ .layer-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .readout {max-width:55%}
+ .hero__wordmark {font-size:15cqw}
+}
