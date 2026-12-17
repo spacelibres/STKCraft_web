@@ -1,12 +1,17 @@
 {
-  "name": "STKCraft",
+  "name": "STKCraft · spacelibre",
   "short_name": "STKCraft",
   "description": "Open-source space mission analysis.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f2f1ee",
-  "theme_color": "#2d81ff",
+  "background_color": "#F1F5F9",
+  "theme_color": "#007BFF",
   "icons": [
-    { "src": "/app-icon-512.png?v=0.1.4", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/spacelibre-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

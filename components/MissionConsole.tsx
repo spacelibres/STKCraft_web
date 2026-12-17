@@ -230,7 +230,7 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
       context.save();
       context.beginPath();
       context.arc(cx, cy, radius, 0, Math.PI * 2);
-      context.shadowColor = "rgba(45,129,255,0.48)";
+      context.shadowColor = "rgba(0,123,255,0.48)";
       context.shadowBlur = 38;
       context.fillStyle = "#071421";
       context.fill();
@@ -268,7 +268,7 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
       if (layers.cone && stationPoint) {
         context.beginPath();
         path({ type: "Polygon", coordinates: [FOOTPRINT] });
-        context.fillStyle = "rgba(45,129,255,0.13)";
+        context.fillStyle = "rgba(0,123,255,0.13)";
         context.fill();
         context.strokeStyle = "rgba(90,162,255,0.62)";
         context.lineWidth = 0.8;
@@ -310,7 +310,7 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
         const pulse = 5 + ((time * 1.9) % 9);
         context.beginPath();
         context.arc(stationPoint[0], stationPoint[1], pulse, 0, Math.PI * 2);
-        context.strokeStyle = "rgba(45,129,255,0.34)";
+        context.strokeStyle = "rgba(0,123,255,0.34)";
         context.lineWidth = 1;
         context.stroke();
         context.beginPath();

@@ -1,3 +1,5 @@
+import { LanguageSelect } from "./LanguageSelect";
+import { BrandMark } from "./BrandMark";
 import type { Lang, SiteContent } from "@/lib/content";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -9,7 +11,7 @@ type FooterProps = {
 
 function hrefFor(lang: Lang, href: string) {
   if (!href.startsWith("#")) return href;
-  return lang === "en" ? `/${href}` : `/zh/${href}`;
+  return lang === "en" ? `/${href}` : `/${lang}/${href}`;
 }
 
 export function Footer({ lang, footer, header }: FooterProps) {
@@ -18,9 +20,9 @@ export function Footer({ lang, footer, header }: FooterProps) {
       <div className="site-footer__inner">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="/brand/albatross.svg?v=0.1.4" alt="" width="56" height="56" />
+            <BrandMark/>
             <p>{footer.blurb}</p>
-            <span className="mono">STKCRAFT / ART CRAFT FAMILY</span>
+            <span className="mono">STKCRAFT / SPACELIBRE</span>
           </div>
 
           {footer.columns.map((column) => (
@@ -46,14 +48,7 @@ export function Footer({ lang, footer, header }: FooterProps) {
           <span className="mono">{footer.license}</span>
           <span className="mono">{footer.free}</span>
           <div className="footer-controls">
-            <a
-              className="tool-button footer-control"
-              href={lang === "en" ? "/zh/" : "/"}
-              aria-label={header.language}
-              hrefLang={lang === "en" ? "zh-CN" : "en"}
-            >
-              {header.languageShort}
-            </a>
+            <LanguageSelect lang={lang} label={header.language} />
             <ThemeToggle labels={{ light: header.themeLight, dark: header.themeDark }} />
           </div>
         </div>

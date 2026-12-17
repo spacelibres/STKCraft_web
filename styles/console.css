@@ -14,7 +14,7 @@
   box-shadow: 0 30px 80px rgba(0, 0, 0, .18), 0 0 0 1px rgba(255, 255, 255, .02) inset;
   font-size: 13px;
 }
-.console ::selection { background: #2d81ff; color: #fff; }
+.console ::selection { background: #007BFF; color: #fff; }
 
 .console__bar {
   display: flex;
@@ -93,7 +93,7 @@
   color: #b8c8d8;
   font-size: 12px;
 }
-.tree li.is-active { border-left-color: #2d81ff; background: #0c1925; color: #f2f7fc; }
+.tree li.is-active { border-left-color: #007BFF; background: #0c1925; color: #f2f7fc; }
 .tree li span:not(.dot) { display: flex; flex-direction: column; gap: 1px; }
 .tree small {
   display: block;
@@ -144,7 +144,7 @@
   background: #47677f;
   transition: transform .2s, background .2s;
 }
-.layer[aria-pressed="true"] i { background: rgba(45,129,255,.25); border-color: #2d81ff; }
+.layer[aria-pressed="true"] i { background: rgba(0,123,255,.25); border-color: #007BFF; }
 .layer[aria-pressed="true"] i::after { transform: translateX(10px); background: #72b1ff; }
 
 .console__stage {
@@ -187,7 +187,7 @@
 .key { width: 12px; height: 2px; display: inline-block; }
 .key--orbit { background: #e0533f; }
 .key--station { background: #56a2ff; }
-.key--pass { background: #2d81ff; opacity: .55; height: 6px; }
+.key--pass { background: #007BFF; opacity: .55; height: 6px; }
 
 .console__right { display: flex; flex-direction: column; }
 .windows {
@@ -216,7 +216,7 @@
   cursor: pointer;
 }
 .windows li button:hover { background: #0d1a26; color: var(--console-ink); }
-.windows li button.is-active { border-left-color: #2d81ff; background: #0d1a26; }
+.windows li button.is-active { border-left-color: #007BFF; background: #0d1a26; }
 .windows li button .mono { grid-column: 1; font-size: 7.5px; color: var(--console-faint); }
 .windows li button b { grid-column: 1; font-weight: 500; color: #dbe7f3; font-size: 11px; letter-spacing: .02em; }
 .windows li button .mono:last-child { grid-column: 2; grid-row: 2; align-self: center; }
@@ -263,7 +263,7 @@
   font-size: 9px;
   cursor: pointer;
 }
-.play:hover { border-color: #2d81ff; color: #fff; }
+.play:hover { border-color: #007BFF; color: #fff; }
 .console__clock { color: #dbe7f3; min-width: 60px; font-size: 9px; }
 .scrub { position: relative; flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; }
 .scrub input[type="range"] {
@@ -272,7 +272,7 @@
   width: 100%;
   height: 2px;
   margin: 0;
-  background: linear-gradient(to right, #2d81ff 0 var(--value), #223446 var(--value) 100%);
+  background: linear-gradient(to right, #007BFF 0 var(--value), #223446 var(--value) 100%);
   cursor: pointer;
 }
 .scrub input[type="range"]::-webkit-slider-thumb {
@@ -280,14 +280,14 @@
   width: 10px;
   height: 10px;
   border: 1px solid #cfe4fb;
-  background: #2d81ff;
+  background: #007BFF;
   border-radius: 1px;
 }
 .scrub input[type="range"]::-moz-range-thumb {
   width: 10px;
   height: 10px;
   border: 1px solid #cfe4fb;
-  background: #2d81ff;
+  background: #007BFF;
   border-radius: 1px;
 }
 .scrub__ticks { position: absolute; left: 0; right: 0; top: 21px; height: 5px; pointer-events: none; }

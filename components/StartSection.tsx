@@ -20,7 +20,7 @@ export function StartSection({ start }: { start: SiteContent["start"] }) {
           </a>
           <a
             className="button"
-            href="https://discord.gg/artcraft"
+            href="https://github.com/spacelibres/STKCraft/discussions"
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -35,8 +35,8 @@ export function HeroCanvas() {
     }));
 
     const palette = () => ({
-      star: theme === "dark" ? "242,241,238" : "16,16,20",
-      accent: "45,129,255",
+      star: theme === "dark" ? "241,245,249" : "18,42,68",
+      accent: "0,123,255",
     });
 
     function resize() {

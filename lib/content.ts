@@ -1,3 +1,5 @@
+import { ja } from "./locales/ja";
+import { fr } from "./locales/fr";
 export const en = {
   meta: {
     title: "STKCraft — Space mission analysis, in the open",
@@ -11,7 +13,7 @@ export const en = {
     craft: "The craft",
     workspace: "Workspace",
     modules: "Modules",
-    family: "Family",
+    family: "spacelibre",
     principles: "Principles",
     status: "Status",
     start: "Get started",
@@ -47,7 +49,7 @@ export const en = {
     ],
   },
   header: {
-    language: "Switch language to Chinese",
+    language: "Language",
     languageShort: "EN / 中",
     themeLight: "Switch to light theme",
     themeDark: "Switch to dark theme",
@@ -61,7 +63,7 @@ export const en = {
     primary: "Explore the craft",
     secondary: "View source",
     meta: "Open source · Pure Rust · Early alpha · No subscription",
-    by: "An independent Craft app, preparing to join the ArtCraft family.",
+    by: "An open-source space mission analysis project by spacelibre.",
   },
   craft: {
     kicker: "01 / The craft",
@@ -138,41 +140,29 @@ export const en = {
     },
   },
   family: {
-    kicker: "03 / The family",
-    meta: "Preparing to join",
-    title: "Preparing to join the family.",
-    lede: "STKCraft is being built to follow the rules shared by every Craft app: open source, native Rust, local files, no subscription, agent-ready. It is preparing to sit beside PhotoCraft, CADCraft, GridCraft and the rest — same conventions, different domain.",
-    featuredName: "STKCraft",
-    featuredCategory: "Space mission analysis",
-    featuredStatus: "Early alpha",
-    featuredNote: "Preparing to join.",
-    apps: [
-      { name: "PhotoCraft", category: "Image editor" },
-      { name: "VectorCraft", category: "Vector illustration" },
-      { name: "FilmCraft", category: "Video editor" },
-      { name: "LightCraft", category: "Photo library & raw developer" },
-      { name: "PdfCraft", category: "PDF workbench" },
-      { name: "EffectCraft", category: "Motion graphics & VFX" },
-      { name: "DesignCraft", category: "Page layout & publishing" },
-      { name: "FigCraft", category: "Interface design" },
-      { name: "TextureCraft", category: "3D texture painting" },
-      { name: "MaterialCraft", category: "Procedural materials" },
-      { name: "WordCraft", category: "Word processing" },
-      { name: "SoundCraft", category: "Digital audio workstation" },
-      { name: "DeckCraft", category: "Presentations & slide shows" },
-      { name: "CADCraft", category: "CAD & drafting" },
-      { name: "GridCraft", category: "Spreadsheets & data analysis" },
-      { name: "Craft Anything", category: "Software exploration & creation" },
+    "kicker": "03 / spacelibre",
+    "meta": "Open source · Shared knowledge",
+    "title": "Space belongs to everyone.",
+    "lede": "STKCraft is an open-source project of spacelibre. We build accessible tools for space mission analysis and share the source, methods and evidence.",
+    "featuredNote": "A spacelibre project",
+    "featuredName": "STKCraft",
+    "featuredCategory": "Space mission analysis · Geometry · Time",
+    "featuredStatus": "Open source",
+    "apps": [
+        {
+            "name": "spacelibre",
+            "category": "Open collaboration"
+        }
     ],
-    seeAll: "See the whole family",
-    note: "STKCraft is an independent project preparing to join the ArtCraft Craft family. It has not yet been announced as an official Craft app.",
-  },
+    "seeAll": "Explore spacelibre",
+    "note": "Explore our organization, contribute to the source, or use the independent geometry and time modules."
+},
   principles: {
     kicker: "04 / Principles",
-    meta: "Shared by every craft",
+    meta: "Open engineering principles",
     titleA: "The same rules.",
     titleB: "A different sky.",
-    lede: "Every Craft app is held to the same standard. STKCraft is no exception.",
+    lede: "Open methods, reproducible evidence and accessible tools guide our work.",
     items: [
       {
         index: "01",
@@ -245,16 +235,16 @@ export const en = {
     meta: "Open source · Free",
     titleA: "Build it",
     titleB: "with us.",
-    lede: "Early builds, roadmaps and the people making the Craft apps live in the ArtCraft community. The source is open today.",
+    lede: "Explore the source, follow development and contribute with the spacelibre community.",
     github: "Star on GitHub",
-    discord: "Join the Discord",
+    discord: "Join the GitHub Discussions",
     source: "Read the source",
     code: "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
     footnote: "Early alpha. Expect unfinished surfaces. The roadmap says what is next.",
   },
   footer: {
     blurb:
-      "Open-source space mission analysis. An independent Craft app preparing to join the ArtCraft family. Built in Rust, free to use, yours to inspect.",
+      "A spacelibre open-source project for space mission analysis. Built in Rust, free to use, with source you can inspect.",
     columns: [
       {
         title: "The craft",
@@ -269,13 +259,13 @@ export const en = {
         ],
       },
       {
-        title: "Family",
+        title: "spacelibre",
         links: [
-          { label: "ArtCraft", href: "https://getartcraft.com/" },
-          { label: "Craft apps", href: "https://getartcraft.com/apps" },
-          { label: "PhotoCraft", href: "https://getartcraft.com/apps/photocraft" },
-          { label: "CADCraft", href: "https://getartcraft.com/apps/cadcraft" },
-          { label: "GridCraft", href: "https://getartcraft.com/apps/gridcraft" },
+          { label: "spacelibre", href: "https://github.com/spacelibres" },
+          { label: "Open projects", href: "https://github.com/spacelibres" },
+          { label: "GeoCalc", href: "https://github.com/spacelibres/STKCraft-Geocalc" },
+          { label: "STKCraft-time", href: "https://github.com/spacelibres/STKCraft-time" },
+          { label: "Visual identity", href: "https://vi.spacelibre.cn" },
         ],
       },
       {
@@ -290,8 +280,8 @@ export const en = {
       {
         title: "Community",
         links: [
-          { label: "Discord", href: "https://discord.gg/artcraft" },
-          { label: "ArtCraft", href: "https://getartcraft.com/" },
+          { label: "GitHub Discussions", href: "https://github.com/spacelibres/STKCraft/discussions" },
+          { label: "spacelibre", href: "https://github.com/spacelibres" },
           { label: "GitHub", href: "https://github.com/spacelibres" },
         ],
       },
@@ -300,7 +290,7 @@ export const en = {
     license: "MIT / Apache-2.0",
     free: "Free and open source",
     trademark:
-      "The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team. STKCraft is an independent Craft app.",
+      "STKCraft is a spacelibre open-source project. Project code and third-party assets retain their respective licenses.",
   },
 } as const;
 
@@ -324,7 +314,7 @@ export const zh: SiteContent = {
     craft: "产品",
     workspace: "工作台",
     modules: "模块",
-    family: "家族",
+    family: "spacelibre",
     principles: "原则",
     status: "状态",
     start: "开始",
@@ -360,7 +350,7 @@ export const zh: SiteContent = {
     ],
   },
   header: {
-    language: "切换到英文",
+    language: "选择语言",
     languageShort: "中 / EN",
     themeLight: "切换到浅色主题",
     themeDark: "切换到深色主题",
@@ -374,7 +364,7 @@ export const zh: SiteContent = {
     primary: "探索 STKCraft",
     secondary: "查看源码",
     meta: "开源 · 纯 Rust · 早期 Alpha · 无需订阅",
-    by: "一款独立的 Craft 应用，正在准备加入 ArtCraft 家族。",
+    by: "spacelibre 旗下的开源空间任务分析项目。",
   },
   craft: {
     kicker: "01 / 产品",
@@ -450,41 +440,29 @@ export const zh: SiteContent = {
     },
   },
   family: {
-    kicker: "03 / 家族",
-    meta: "准备加入",
-    title: "正在准备加入家族。",
-    lede: "STKCraft 正在按每一款 Craft 应用共同的规则构建：开源、原生 Rust、文件留在本地、无需订阅、Agent 就绪。它准备站到 PhotoCraft、CADCraft、GridCraft 等伙伴身边——同一套规范，不同的领域。",
-    featuredName: "STKCraft",
-    featuredCategory: "空间任务分析",
-    featuredStatus: "早期 Alpha",
-    featuredNote: "准备加入。",
-    apps: [
-      { name: "PhotoCraft", category: "图像编辑" },
-      { name: "VectorCraft", category: "矢量插画" },
-      { name: "FilmCraft", category: "视频剪辑" },
-      { name: "LightCraft", category: "照片库与 RAW 冲洗" },
-      { name: "PdfCraft", category: "PDF 工作台" },
-      { name: "EffectCraft", category: "动态图形与视觉特效" },
-      { name: "DesignCraft", category: "版面设计与出版" },
-      { name: "FigCraft", category: "界面设计" },
-      { name: "TextureCraft", category: "3D 纹理绘制" },
-      { name: "MaterialCraft", category: "程序化材质" },
-      { name: "WordCraft", category: "文字处理" },
-      { name: "SoundCraft", category: "数字音频工作站" },
-      { name: "DeckCraft", category: "演示文稿" },
-      { name: "CADCraft", category: "CAD 与制图" },
-      { name: "GridCraft", category: "电子表格与数据分析" },
-      { name: "Craft Anything", category: "软件探索与创造" },
+    "kicker": "03 / spacelibre",
+    "meta": "开源 · 共享知识",
+    "title": "让空间探索属于每一个人。",
+    "lede": "STKCraft 是 spacelibre 旗下的开源项目。我们构建易于使用的空间任务分析工具，公开代码、方法与验证依据。",
+    "featuredNote": "spacelibre 开源项目",
+    "featuredName": "STKCraft",
+    "featuredCategory": "空间任务分析 · 几何计算 · 时间系统",
+    "featuredStatus": "开源协作",
+    "apps": [
+        {
+            "name": "spacelibre",
+            "category": "开放协作"
+        }
     ],
-    seeAll: "查看整个家族",
-    note: "STKCraft 是一个独立项目，正在准备加入 ArtCraft Craft 家族；目前尚未被宣布为官方 Craft 应用。",
-  },
+    "seeAll": "探索 spacelibre",
+    "note": "访问组织主页、参与源码贡献，或使用独立的几何与时间模块。"
+},
   principles: {
     kicker: "04 / 原则",
     meta: "每一款 Craft 共享",
     titleA: "同样的规则。",
     titleB: "另一片天空。",
-    lede: "每一款 Craft 应用都遵守同一套标准。STKCraft 也不例外。",
+    lede: "以开放的方法、可复验的依据和易于使用的工具作为共同标准。",
     items: [
       {
         index: "01",
@@ -556,15 +534,15 @@ export const zh: SiteContent = {
     meta: "开源 · 免费",
     titleA: "和我们",
     titleB: "一起构建。",
-    lede: "早期版本、路线图和制作 Craft 应用的人，都在 ArtCraft 社区。源码今天就可以读。",
+    lede: "访问源码、关注开发进展，与 spacelibre 社区一起参与开源协作。",
     github: "在 GitHub 上加星",
-    discord: "加入 Discord",
+    discord: "加入 GitHub Discussions",
     source: "阅读源码",
     code: "git clone https://github.com/spacelibres/STKCraft.git\ncd STKCraft\ncargo run --release -p stkcraft",
     footnote: "早期 Alpha。界面仍会有未完成之处。路线图会告诉你接下来是什么。",
   },
   footer: {
-    blurb: "开源空间任务分析。一款正在准备加入 ArtCraft 家族的独立 Craft 应用。用 Rust 构建，免费使用，随时可读。",
+    blurb: "spacelibre 旗下的开源空间任务分析项目，基于 Rust 构建，公开源码并欢迎贡献。",
     columns: [
       {
         title: "产品",
@@ -579,13 +557,13 @@ export const zh: SiteContent = {
         ],
       },
       {
-        title: "家族",
+        title: "spacelibre",
         links: [
-          { label: "ArtCraft", href: "https://getartcraft.com/" },
-          { label: "Craft 应用", href: "https://getartcraft.com/apps" },
-          { label: "PhotoCraft", href: "https://getartcraft.com/apps/photocraft" },
-          { label: "CADCraft", href: "https://getartcraft.com/apps/cadcraft" },
-          { label: "GridCraft", href: "https://getartcraft.com/apps/gridcraft" },
+          { label: "spacelibre", href: "https://github.com/spacelibres" },
+          { label: "开源项目", href: "https://github.com/spacelibres" },
+          { label: "GeoCalc", href: "https://github.com/spacelibres/STKCraft-Geocalc" },
+          { label: "STKCraft-time", href: "https://github.com/spacelibres/STKCraft-time" },
+          { label: "Visual identity", href: "https://vi.spacelibre.cn" },
         ],
       },
       {
@@ -600,8 +578,8 @@ export const zh: SiteContent = {
       {
         title: "社区",
         links: [
-          { label: "Discord", href: "https://discord.gg/artcraft" },
-          { label: "ArtCraft", href: "https://getartcraft.com/" },
+          { label: "GitHub Discussions", href: "https://github.com/spacelibres/STKCraft/discussions" },
+          { label: "spacelibre", href: "https://github.com/spacelibres" },
           { label: "GitHub", href: "https://github.com/spacelibres" },
         ],
       },
@@ -609,13 +587,13 @@ export const zh: SiteContent = {
     copyright: "© 2026 STKCraft 贡献者",
     license: "MIT / Apache-2.0",
     free: "免费且开源",
-    trademark: "ArtCraft 名称、字标与标识是 ArtCraft Team 的商标。STKCraft 是一款独立的 Craft 应用。",
+    trademark: "STKCraft 是 spacelibre 旗下开源项目。项目代码与第三方素材分别遵循各自许可。",
   },
 };
 
-export type Lang = "en" | "zh";
+export type Lang = "en" | "zh" | "ja" | "fr";
 
 export const content: Record<Lang, SiteContent> = {
   en: en as unknown as SiteContent,
-  zh,
+  zh, ja, fr,
 };

@@ -47,7 +47,7 @@ function Sprite() {
 
 export function SitePage({ lang }: { lang: Lang }) {
   const c = content[lang];
-  const base = lang === "en" ? "/" : "/zh/";
+  const base = lang === "en" ? "/" : `/${lang}/`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -58,7 +58,7 @@ export function SitePage({ lang }: { lang: Lang }) {
     codeRepository: "https://github.com/spacelibres/STKCraft",
     license: "https://github.com/spacelibres/STKCraft/blob/main/LICENSE-APACHE",
     description: c.meta.description,
-    author: { "@type": "Organization", name: "STKCraft contributors" },
+    author: { "@type": "Organization", name: "spacelibre", url: "https://github.com/spacelibres" },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 

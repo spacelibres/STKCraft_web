@@ -1,4 +1,6 @@
 "use client";
+import { LanguageSelect } from "./LanguageSelect";
+import { BrandMark } from "./BrandMark";
 
 import { useEffect, useState } from "react";
 import type { Lang, SiteContent } from "@/lib/content";
@@ -12,7 +14,7 @@ type HeaderProps = {
 
 export function Header({ lang, nav, header }: HeaderProps) {
   const [open, setOpen] = useState(false);
-  const base = lang === "en" ? "/" : "/zh/";
+  const base = lang === "en" ? "/" : `/${lang}/`;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -25,7 +27,7 @@ export function Header({ lang, nav, header }: HeaderProps) {
   return (
     <header className="site-header">
       <a className="site-header__brand" href={`${base}#top`} aria-label="STKCraft home">
-        <img src="/brand/albatross.svg?v=0.1.4" alt="" width="34" height="34" />
+        <BrandMark compact />
         <span>STKCRAFT</span>
       </a>
 
@@ -39,14 +41,7 @@ export function Header({ lang, nav, header }: HeaderProps) {
       </nav>
 
       <div className="site-header__tools">
-        <a
-          className="tool-button"
-          href={lang === "en" ? "/zh/" : "/"}
-          aria-label={header.language}
-          hrefLang={lang === "en" ? "zh-CN" : "en"}
-        >
-          {header.languageShort}
-        </a>
+        <LanguageSelect lang={lang} label={header.language} />
         <ThemeToggle labels={{ light: header.themeLight, dark: header.themeDark }} />
         <a
           className="github-button"

@@ -14,18 +14,16 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.1.15" src="https://img.shields.io/badge/version-0.1.15-2d81ff?style=flat-square">
+  <img alt="Version 0.1.16" src="https://img.shields.io/badge/version-0.1.16-2d81ff?style=flat-square">
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-2d81ff?style=flat-square">
 </p>
 
-The official launch site for [STKCraft](https://github.com/spacelibres/STKCraft), built in the
-visual language of the ArtCraft Craft family while preparing to join it.
-
-STKCraft is an independent project. It has not yet been announced as an official ArtCraft Craft
-app; the family section describes the standard it is preparing to meet and shows the family it
-hopes to join.
+The official website for STKCraft, a spacelibre open-source space mission analysis
+project. Visual standards: https://vi.spacelibre.cn, source: https://github.com/spacelibres/vi.
+The site supports English, Simplified Chinese, Japanese and French, with light
+and dark themes and official spacelibre vector artwork.
 
 ## About
 
@@ -46,16 +44,16 @@ A single-page, bilingual product site with:
 
 - the STKCraft wordmark and albatross-in-flight identity;
 - an interactive, illustrative mission workspace (globe, orbit, station, access windows);
-- the ArtCraft family context and the standard STKCraft is preparing to meet;
+- the spacelibre organization, shared engineering standards and contribution links;
 - an honest early-alpha status and roadmap;
 - private, root-only unique-IP visitor statistics (never exposed on the site);
 - English at `/`, Chinese at `/zh/`;
 - light and dark themes, following the system preference and remembering a manual choice;
 - a static export deployed to a VPS and refreshed by GitHub webhook.
 
-The page is design-led: warm paper, 1px rules, Archivo display type, Instrument Serif accents,
-Geist Mono labels and the ArtCraft blue. It follows the family's visual rules; it does not copy
-ArtCraft page code.
+The page uses the spacelibre electric-orbit palette, original SVG logo geometry,
+continuous orbital decoration, Arial/system language fonts and Consolas metadata.
+Versioned master provenance is recorded under public/brand/spacelibre/.
 
 ## Stack
 

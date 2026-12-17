@@ -6,6 +6,17 @@ The site follows a simple release rule: **every commit that changes the product 
 step**. The smallest version component goes up by one, and the matching section is added in the
 same commit. `pnpm build` enforces the match between `package.json` and the newest heading.
 
+## [0.1.16] — 2026-12-17 — spacelibre identity and multilingual website
+
+### Changed
+
+- Position STKCraft as a spacelibre open-source project and replace the ArtCraft
+  family promotion with organization, source and contribution information.
+- Apply official versioned SVG masters, contextual light/dark logo colors,
+  the complete electric-orbit palette and VI typography.
+- Add complete Japanese and French pages alongside English and Chinese,
+  accessible language selection, localized document languages and SEO alternates.
+
 ## [0.1.15] — 2026-11-13 — Signed webhooks for all three repositories
 
 ### Changed

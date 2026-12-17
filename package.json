@@ -1,12 +1,12 @@
 {
   "name": "stkcraft-web",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "private": true,
   "description": "Official STKCraft launch site — open-source space mission analysis.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-version.mjs && next build",
+    "build": "node scripts/check-version.mjs && next build && node scripts/localize-export.mjs && node scripts/check-site-export.mjs",
     "typecheck": "tsc --noEmit",
     "check:version": "node scripts/check-version.mjs",
     "visitors": "tsx deploy/show-visitors.ts",
