@@ -445,3 +445,13 @@
     gap: 5px;
   }
 }
+.station-form {flex-wrap:wrap;min-height:140px}
+.station-form input,.station-form button,.station-info button {
+  color:#c6e2ff;background:#102842;border:1px solid #486788;border-radius:4px;padding:7px;font:12px var(--font-mono);
+}
+.station-form input {width:100px}
+.station-info {display:grid;gap:5px;margin-top:12px}
+.station-info a {font-size:11px;text-decoration:underline}
+.station-info button,.station-form button {cursor:pointer}
+.telemetry strong {overflow-wrap:anywhere}
+.console__body {grid-template-rows:minmax(max-content,clamp(540px,41vw,800px)) auto}

@@ -21,14 +21,11 @@ const INC = (51.6 * Math.PI) / 180;
 const PERIOD = 92.7;
 const DAY = 1440;
 const EARTH_ROTATION = 1436;
-const STATION = {
-  lat: (40.4 * Math.PI) / 180,
-  lon: (-3.7 * Math.PI) / 180,
-  minElevation: 10,
-};
+type Station = { lat: number; lon: number; city: string };
+const minElevation = 10;
 const U0 = -0.6;
 const LON0 = (-8 * Math.PI) / 180;
-const CENTER = { lat: 18, lon: -28 };
+
 const LAND_FEATURE: Feature<MultiPolygon> = {
   type: "Feature",
   properties: {},
@@ -53,23 +50,23 @@ function subpoint(minutes: number) {
   return { lat, lon };
 }
 
-function elevationFor(sat: { lat: number; lon: number }) {
-  const dLon = sat.lon - STATION.lon;
+function elevationFor(site: Station, sat: { lat: number; lon: number }) {
+  const dLon = sat.lon - site.lon;
   const cosC =
-    Math.sin(STATION.lat) * Math.sin(sat.lat) +
-    Math.cos(STATION.lat) * Math.cos(sat.lat) * Math.cos(dLon);
+    Math.sin(site.lat) * Math.sin(sat.lat) +
+    Math.cos(site.lat) * Math.cos(sat.lat) * Math.cos(dLon);
   const c = Math.acos(Math.max(-1, Math.min(1, cosC)));
   return (Math.atan2(Math.cos(c) - R / (R + ALT), Math.sin(c)) * 180) / Math.PI;
 }
 
 type PassWindow = { start: number; end: number; peak: number; max: number };
 
-function findWindows(): PassWindow[] {
+function findWindows(site: Station): PassWindow[] {
   const windows: PassWindow[] = [];
   let open: { start: number; peak: number; max: number } | null = null;
   for (let minute = 0; minute < DAY; minute += 1 / 16) {
-    const elevation = elevationFor(subpoint(minute));
-    if (elevation >= STATION.minElevation) {
+    const elevation = elevationFor(site, subpoint(minute));
+    if (elevation >= minElevation) {
       if (!open) open = { start: minute, peak: minute, max: elevation };
       else if (elevation > open.max) {
         open.max = elevation;
@@ -95,13 +92,11 @@ function findWindows(): PassWindow[] {
   return windows;
 }
 
-const WINDOWS = findWindows();
-
-function distanceFor(sat: { lat: number; lon: number }) {
-  const dLon = sat.lon - STATION.lon;
+function distanceFor(site: Station, sat: { lat: number; lon: number }) {
+  const dLon = sat.lon - site.lon;
   const cosC =
-    Math.sin(STATION.lat) * Math.sin(sat.lat) +
-    Math.cos(STATION.lat) * Math.cos(sat.lat) * Math.cos(dLon);
+    Math.sin(site.lat) * Math.sin(sat.lat) +
+    Math.cos(site.lat) * Math.cos(sat.lat) * Math.cos(dLon);
   const c = Math.acos(Math.max(-1, Math.min(1, cosC)));
   return Math.sqrt(
     R * R + (R + ALT) * (R + ALT) - 2 * R * (R + ALT) * Math.cos(c),
@@ -109,10 +104,11 @@ function distanceFor(sat: { lat: number; lon: number }) {
 }
 
 const DEG = 180 / Math.PI;
-const mask = STATION.minElevation / DEG;
-const footprint = geoCircle()
-  .center([STATION.lon * DEG, STATION.lat * DEG])
-  .radius((Math.acos((R / (R + ALT)) * Math.cos(mask)) - mask) * DEG)();
+const mask = minElevation / DEG;
+const coverage = (site: Station) =>
+  geoCircle()
+    .center([site.lon * DEG, site.lat * DEG])
+    .radius((Math.acos((R / (R + ALT)) * Math.cos(mask)) - mask) * DEG)();
 function unwrapTrack(minutes: number) {
   const points: [number, number][] = [];
   let previous: number | null = null;
@@ -156,8 +152,8 @@ function makeStars() {
 }
 const STARS = makeStars();
 
-type Camera = typeof CENTER & { zoom: number };
-const home = { ...CENTER, zoom: 1 };
+type Camera = { lat: number; lon: number } & { zoom: number };
+
 const tau = Math.PI * 2;
 const clamp = (x: number, limit: number) =>
   Math.max(-limit, Math.min(limit, x));
@@ -249,7 +245,7 @@ function paintEarth(
   return { projection, x, y, r, w, h, dpr };
 }
 
-function fleetAt(time: number) {
+function fleetAt(site: Station, time: number) {
   const rotation = (tau * time) / EARTH_ROTATION;
   return Array.from({ length: 24 * 24 }, (_, i) => {
     const plane = Math.floor(i / 24);
@@ -262,13 +258,15 @@ function fleetAt(time: number) {
     return {
       lat,
       lon,
-      visible: elevationFor({ lat, lon }) >= STATION.minElevation,
+      visible: elevationFor(site, { lat, lon }) >= minElevation,
     };
   });
 }
 
 type Point = [number, number];
 function renderScene(
+  site: Station,
+  footprint: ReturnType<typeof coverage>,
   canvas: HTMLCanvasElement,
   view: ReturnType<typeof paintEarth>,
   time: number,
@@ -292,7 +290,7 @@ function renderScene(
   const sin = Math.sin(lat0),
     cos = Math.cos(lat0);
   function project(
-    { lon, lat }: typeof STATION | ReturnType<typeof subpoint>,
+    { lon, lat }: Station | ReturnType<typeof subpoint>,
     altitude = ALT,
   ): Point | null {
     const dx = Math.cos(lat) * Math.sin(lon - lon0);
@@ -317,7 +315,7 @@ function renderScene(
     ctx.fillStyle = color;
     ctx.fill();
   }
-  const station = project(STATION, 0);
+  const station = project(site, 0);
   const sat = subpoint(time),
     iss = project(sat);
   if (layers.cone) {
@@ -355,12 +353,7 @@ function renderScene(
       dot(p, s.visible ? 2.3 : 1.15, s.visible ? "#76ffdb" : "#95d6ffd9");
       if (s.visible) dot(p, 5, "#55ffcf30");
     }
-  if (
-    station &&
-    iss &&
-    layers.cone &&
-    elevationFor(sat) >= STATION.minElevation
-  )
+  if (station && iss && layers.cone && elevationFor(site, sat) >= minElevation)
     line(station, iss, "#fff", 1.8);
   function marker(
     p: Point | null,
@@ -389,13 +382,124 @@ function renderScene(
     ctx.fillStyle = "white";
     ctx.fillText(name, left + 8, top + 16);
   }
-  marker(station, copy.station, "#259bff", 1);
+  marker(station, site.city || copy.station, "#259bff", 1);
   marker(iss, copy.satellite, "#ff593f", -1);
 }
-const initial = WINDOWS.reduce((best, p) => (p.max > best.max ? p : best));
+
 const speeds = [1, 30, 120, 720];
 
 export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
+  const [position, setPosition] = useState<Station | null>();
+  const [manual, setManual] = useState(false);
+  const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    fetch("/api/station", { cache: "no-store", signal: controller.signal })
+      .then((r) => r.json())
+      .then(({ station }) => {
+        if (
+          !station ||
+          !Number.isFinite(station.lat) ||
+          !Number.isFinite(station.lon) ||
+          Math.abs(station.lat) > 90 ||
+          Math.abs(station.lon) > 180
+        )
+          throw Error();
+        if (alive) setPosition(station);
+      })
+      .catch(() => alive && setPosition(null))
+      .finally(() => clearTimeout(timer));
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
+  if (position === undefined)
+    return <div className="console console__bar">{copy.locating}</div>;
+  if (!position || editing)
+    return (
+      <form
+        className="console console__bar station-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          setManual(true);
+          setEditing(false);
+          setPosition({
+            lat: Number(data.get("lat")),
+            lon: Number(data.get("lon")),
+            city: "",
+          });
+        }}
+      >
+        <strong>{position ? copy.station : copy.unavailable}</strong>
+        <label>
+          {copy.latitude}{" "}
+          <input
+            required
+            defaultValue={position?.lat}
+            name="lat"
+            type="number"
+            min="-90"
+            max="90"
+            step="any"
+          />
+        </label>
+        <label>
+          {copy.longitude}{" "}
+          <input
+            required
+            defaultValue={position?.lon}
+            name="lon"
+            type="number"
+            min="-180"
+            max="180"
+            step="any"
+          />
+        </label>
+        <button>{copy.apply}</button>
+        {position && (
+          <button type="button" onClick={() => setEditing(false)}>
+            {copy.cancel}
+          </button>
+        )}
+      </form>
+    );
+  return (
+    <Workspace
+      position={position}
+      copy={copy}
+      manual={manual}
+      edit={() => setEditing(true)}
+    />
+  );
+}
+
+function Workspace({
+  position,
+  copy,
+  manual,
+  edit,
+}: {
+  position: Station;
+  copy: ConsoleCopy;
+  manual: boolean;
+  edit: () => void;
+}) {
+  const site = useMemo(
+    () => ({ ...position, lat: position.lat / DEG, lon: position.lon / DEG }),
+    [position],
+  );
+  const home = { lat: position.lat * 0.75, lon: position.lon - 16, zoom: 1 };
+  const footprint = useMemo(() => coverage(site), [site]);
+  const WINDOWS = useMemo(() => findWindows(site), [site]);
+  const initial = WINDOWS.reduce<PassWindow | undefined>(
+    (best, p) => (!best || p.max > best.max ? p : best),
+    undefined,
+  );
   const earth = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ x: number; y: number; camera: Camera } | null>(null);
@@ -403,7 +507,9 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
   const [camera, setCamera] = useState(home);
   const [texture, setTexture] = useState<ImageData | null>(null);
   const [view, setView] = useState<ReturnType<typeof paintEarth>>();
-  const [time, setTime] = useState(initial.peak - 1.5);
+  const [time, setTime] = useState(
+    initial ? Math.max(initial.start, initial.peak - 1.5) : 0,
+  );
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(30);
   const [layers, setLayers] = useState({
@@ -412,19 +518,22 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
     labels: true,
     fleet: true,
   });
-  const fleet = useMemo(() => fleetAt(time), [time]);
+  const fleet = useMemo(() => fleetAt(site, time), [time, site]);
   const sat = subpoint(time);
-  const elevation = elevationFor(sat);
+  const elevation = elevationFor(site, sat);
   const active = WINDOWS.find((p) => time >= p.start && time <= p.end);
   const next = WINDOWS.find((p) => p.start > time);
   const selected = active ?? next ?? WINDOWS[WINDOWS.length - 1];
   const graph = useMemo(
     () =>
-      Array.from({ length: 101 }, (_, i) => {
-        const m = selected.start + ((selected.end - selected.start) * i) / 100;
-        return i * 2 + "," + (62 - elevationFor(subpoint(m)) * 0.65);
-      }).join(" "),
-    [selected],
+      !selected
+        ? ""
+        : Array.from({ length: 101 }, (_, i) => {
+            const m =
+              selected.start + ((selected.end - selected.start) * i) / 100;
+            return i * 2 + "," + (62 - elevationFor(site, subpoint(m)) * 0.65);
+          }).join(" "),
+    [selected, site],
   );
 
   useEffect(() => {
@@ -466,7 +575,17 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
   }, [camera, texture, size]);
 
   useEffect(() => {
-    if (view) renderScene(overlay.current!, view, time, layers, fleet, copy);
+    if (view)
+      renderScene(
+        site,
+        footprint,
+        overlay.current!,
+        view,
+        time,
+        layers,
+        fleet,
+        copy,
+      );
   }, [view, time, layers, fleet, copy]);
   useEffect(() => {
     if (!playing) return;
@@ -595,12 +714,23 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
         <aside className="telemetry">
           <header>
             <strong>
-              {copy.station} <small> / ISS</small>
+              {site.city || copy.station} <small> / ISS</small>
             </strong>
             <span className={elevation >= 10 ? "linked" : ""}>
               {elevation >= 10 ? copy.inPass : copy.outside}
             </span>
           </header>
+          <div className="station-info">
+            <button onClick={edit} title={copy.apply}>
+              {manual ? copy.station : copy.ip} · {position.lat.toFixed(1)}°,{" "}
+              {position.lon.toFixed(1)}° ✎
+            </button>
+            {!manual && (
+              <a href="https://db-ip.com" rel="noreferrer" target="_blank">
+                IP Geolocation by DB-IP
+              </a>
+            )}
+          </div>
           <div className="metrics">
             <div>
               {copy.elevation}
@@ -608,42 +738,54 @@ export function MissionConsole({ copy }: { copy: ConsoleCopy }) {
             </div>
             <div>
               {copy.range}
-              <b>{Math.round(distanceFor(sat)).toLocaleString("en-US")} km</b>
+              <b>
+                {Math.round(distanceFor(site, sat)).toLocaleString("en-US")} km
+              </b>
             </div>
           </div>
-          <header>
-            <span>{!active && next ? copy.nextPass : copy.peak}</span>
-            <b>{selected.max.toFixed(1)}°</b>
-          </header>
-          <svg viewBox="0 0 200 64" role="img" aria-label={copy.peak}>
-            <path
-              d="M0 4H200 M0 30H200 M0 55.5H200"
-              fill="none"
-              stroke="#354b61"
-              strokeDasharray="2 3"
-            />
-            <polygon points={`0,55.5 ${graph} 200,55.5`} fill="#007bff38" />
-            <polyline
-              points={graph}
-              fill="none"
-              stroke="#55afff"
-              strokeWidth="1.6"
-            />
-            {active && (
-              <circle
-                cx={(200 * (time - active.start)) / (active.end - active.start)}
-                cy={62 - elevation * 0.65}
-                r="3"
-                fill="#fff"
-              />
-            )}
-          </svg>
-          <header>
-            <span>{formatMinutes(selected.start, true)}</span>
-            <span>10°</span>
-            <span>{formatMinutes(selected.end, true)}</span>
-          </header>
-          <h4>{copy.accessWindows} · UTC</h4>
+          {selected ? (
+            <>
+              {" "}
+              <header>
+                <span>{!active && next ? copy.nextPass : copy.peak}</span>
+                <b>{selected.max.toFixed(1)}°</b>
+              </header>
+              <svg viewBox="0 0 200 64" role="img" aria-label={copy.peak}>
+                <path
+                  d="M0 4H200 M0 30H200 M0 55.5H200"
+                  fill="none"
+                  stroke="#354b61"
+                  strokeDasharray="2 3"
+                />
+                <polygon points={`0,55.5 ${graph} 200,55.5`} fill="#007bff38" />
+                <polyline
+                  points={graph}
+                  fill="none"
+                  stroke="#55afff"
+                  strokeWidth="1.6"
+                />
+                {active && (
+                  <circle
+                    cx={
+                      (200 * (time - active.start)) /
+                      Math.max(0.001, active.end - active.start)
+                    }
+                    cy={62 - elevation * 0.65}
+                    r="3"
+                    fill="#fff"
+                  />
+                )}
+              </svg>
+              <header>
+                <span>{formatMinutes(selected.start, true)}</span>
+                <span>10°</span>
+                <span>{formatMinutes(selected.end, true)}</span>
+              </header>
+            </>
+          ) : (
+            <p>{copy.noWindows}</p>
+          )}
+          {selected && <h4>{copy.accessWindows} · UTC</h4>}
           <div className="windows">
             {WINDOWS.map((p, i) => (
               <button

@@ -264,4 +264,6 @@ The old GitHub Pages A/CNAME records are no longer used.
 
 The night layer is the [2012 VIIRS day/night band mosaic from NASA WorldWind](https://github.com/NASAWorldWind/WebWorldWind/blob/develop/images/dnb_land_ocean_ice_2012.png), NASA Earth Observatory / NOAA, Suomi NPP. The local PNG is unmodified. The renderer adds atmospheric shading. The night texture is static at all simulated times.
 
-The illustrative ISS orbit and 24 planes of 24 synthetic satellites use a 420 km circular orbit, 51.6° inclination and 92.7 minute period. The green links count only synthetic satellites at or above 10° elevation from Madrid. ISS pass windows are sampled every 3.75 seconds. The same illustrative day repeats on playback.
+The illustrative ISS orbit and 24 planes of 24 synthetic satellites use a 420 km circular orbit, 51.6° inclination and 92.7 minute period. The green links count only synthetic satellites at or above 10° elevation from the selected ground station. ISS pass windows are sampled every 3.75 seconds. The same illustrative day repeats on playback.
+
+The console requests /api/station from the same origin. Caddy overwrites the station address header with the direct peer IP. The server uses [DB-IP City Lite](https://db-ip.com/db/lite.php) locally and returns only an approximate city and coordinates rounded to 0.1°. Manual coordinates stay in browser memory. Static-only installations use manual entry.

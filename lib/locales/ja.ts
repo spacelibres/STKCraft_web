@@ -18,9 +18,17 @@ craft: { kicker: "01 / 製品", meta: "ミッション解析 · 純粋な Rust",
 workspace: { kicker: "02 / ミッションワークスペース", meta: "一つのシナリオ · 一つの時間軸", title: "ミッションを、目に見える形に。", lede: "シナリオ、軌道、解析結果を一つのワークスペースに。時刻を動かして幾何関係の変化を眺め、パスの回数だけでなく、各パスの詳細を読み取れます。", annotations: [
 { label: "軌道と地上軌跡", body: "ドラッグで地球を回転できます。実線は ISS の軌道、破線は地表に投影した軌跡です。" },
 { label: "パスの再生", body: "パスを選択すると最大仰角の時刻に移動します。再生すると距離と仰角の変化を確認できます。" },
-{ label: "模擬衛星群", body: "模擬衛星 576 機のうち、マドリードから見た仰角が 10° 以上の衛星を緑の線で結びます。" }
+{ label: "模擬衛星群", body: "模擬衛星 576 機のうち、地上局から見た仰角が 10° 以上の衛星を緑の線で結びます。" }
 ], console: {
-windowTitle: "STKCRAFT / イベリア上空のパス", tag: "初期アルファ版", scenarioTab: "シナリオ", fleet: "模擬低軌道衛星群",
+windowTitle: "STKCRAFT / 現地のパス",
+      station: "地上局",
+      ip: "IP 推定",
+      locating: "位置を推定中…",
+      unavailable: "IP から推定できません。緯度と経度を入力してください。",
+      latitude: "緯度",
+      longitude: "経度",
+      apply: "地上局を設定",
+      cancel: "キャンセル", tag: "初期アルファ版", scenarioTab: "シナリオ", fleet: "模擬低軌道衛星群",
       visible: "可視衛星数",
       peak: "最大仰角",
       drag: "ドラッグで回転",
@@ -28,7 +36,7 @@ windowTitle: "STKCRAFT / イベリア上空のパス", tag: "初期アルファ�
       outside: "しきい値未満",
       zoomIn: "拡大",
       zoomOut: "縮小",
-      footprint: "地上局の可視域", scenario: "シナリオ", layers: "レイヤー", groundTrack: "地上軌跡", accessCone: "可視範囲の円錐", labels: "ラベル", satellite: "ISS", satelliteMeta: "低軌道 · 420 km", station: "マドリード", stationMeta: "40.4°N 3.7°W", target: "イベリアの目標", targetMeta: "ポリゴン", accessWindows: "可視時間帯", status: "状態", elevation: "仰角", range: "距離", inPass: "可視範囲内", belowHorizon: "地平線より下", nextPass: "次のパス", illustrative: "概念図の軌道 · SGP4 の計算結果ではありません", orbit: "軌道", stationKey: "地上局", accessKey: "可視性", utc: "UTC", day: "24時間", play: "シナリオを再生", pause: "シナリオを一時停止", timeLabel: "時刻（UTC）", windowLabel: "パス", duration: "分", noWindows: "この日に可視時間帯はありません", stageLabel: "ISS の地上軌跡、マドリード地上局、可視性の幾何関係を示す正射投影の地球概念図。", reset: "リセット"
+      footprint: "地上局の可視域", scenario: "シナリオ", layers: "レイヤー", groundTrack: "地上軌跡", accessCone: "可視範囲の円錐", labels: "ラベル", satellite: "ISS", satelliteMeta: "低軌道 · 420 km",  accessWindows: "可視時間帯", status: "状態", elevation: "仰角", range: "距離", inPass: "可視範囲内", belowHorizon: "地平線より下", nextPass: "次のパス", illustrative: "概念図の軌道 · SGP4 の計算結果ではありません", orbit: "軌道", stationKey: "地上局", accessKey: "可視性", utc: "UTC", day: "24時間", play: "シナリオを再生", pause: "シナリオを一時停止", timeLabel: "時刻（UTC）", windowLabel: "パス", duration: "分", noWindows: "この日に可視時間帯はありません", stageLabel: "ISS の地上軌跡、地上局、可視性の幾何関係を示す正射投影の地球概念図。", reset: "リセット"
 } },
 family: { kicker: "03 / spacelibre", meta: "オープンソース · 知識の共有", title: "宇宙は、すべての人のもの。", lede: "STKCraft は spacelibre のオープンソースプロジェクトです。誰もが利用しやすい宇宙ミッション解析ツールを開発し、ソースコード、手法、検証の根拠を共有しています。", featuredNote: "spacelibre のプロジェクト", featuredName: "STKCraft", featuredCategory: "宇宙ミッション解析 · 幾何 · 時刻", featuredStatus: "オープンソース", apps: [{ name: "spacelibre", category: "開かれた協働" }], seeAll: "spacelibre を知る", note: "組織のページを訪ね、ソースコードに貢献し、独立した幾何・時刻モジュールを活用できます。" },
 principles: { kicker: "04 / 原則", meta: "開かれた技術開発の原則", titleA: "変わらない原則。", titleB: "広がる空。", lede: "公開された手法、再現可能な検証、誰もが使いやすいツールを、開発の共通基準としています。", items: [

@@ -1,3 +1,5 @@
+import ipaddr from "ipaddr.js";
+import maxmind, { type CityResponse, type Reader } from "maxmind";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -14,6 +16,28 @@ const PENDING = process.env.DEPLOY_PENDING_FILE ?? "/var/lib/stkcraft-auto-updat
 const REPOSITORIES = new Set(["spacelibres/STKCraft_web", "spacelibres/STKCraft-Geocalc", "spacelibres/STKCraft-time"]);
 const MAX_BODY = 1_000_000;
 
+
+const database = process.env.VISITOR_GEOIP ?? "/var/lib/stkscraft/geoip/dbip-city.mmdb";
+let reader: Promise<Reader<CityResponse>> | undefined;
+let refresh = 0;
+
+async function stationFor(address: string) {
+  if (!ipaddr.isValid(address)) return null;
+  const ip = ipaddr.process(address);
+  if (ip.range() !== "unicast") return null;
+  if (!reader || Date.now() >= refresh) {
+    refresh = Date.now() + 3600000;
+    reader = maxmind.open<CityResponse>(database).catch(error => {
+      refresh = Date.now() + 60000;
+      throw error;
+    });
+  }
+  const result = (await reader).get(ip.toString());
+  const lat = result?.location?.latitude;
+  const lon = result?.location?.longitude;
+  if (lat == null || lon == null || Math.abs(lat)>90 || Math.abs(lon)>180) return null;
+  return { lat: +lat.toFixed(1), lon: +lon.toFixed(1), city: result?.city?.names?.en ?? "" };
+}
 
 function send(
   res: ServerResponse,
@@ -97,6 +121,14 @@ function authorized(req: IncomingMessage, url: URL): boolean {
 
 async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const url = new URL(req.url ?? "/", `http://${HOST}:${PORT}`);
+
+  if (req.method === "GET" && url.pathname === "/api/station") {
+    // Only the loopback proxy sets this header, overwriting any client value.
+    const address = req.headers["x-station-ip"];
+    const station = typeof address === "string" ? await stationFor(address).catch(() => null) : null;
+    send(res, 200, { station });
+    return;
+  }
 
   if (req.method === "GET" && url.pathname === "/health") {
     send(res, 200, { ok: true });

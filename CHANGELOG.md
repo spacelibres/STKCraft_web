@@ -6,6 +6,10 @@ The site follows a simple release rule: **every commit that changes the product 
 step**. The smallest version component goes up by one, and the matching section is added in the
 same commit. `pnpm build` enforces the match between `package.json` and the newest heading.
 
+## [0.1.18] — 2026-12-18 — Local ground station
+
+- Resolve approximate station coordinates with the local DB-IP database, recompute passes and support manual corrections and days without passes.
+
 ## [0.1.17] — 2026-12-17 — Interactive orbital workspace
 
 - Project the NASA/NOAA VIIRS night mosaic onto a rotatable globe with Earth occlusion.
