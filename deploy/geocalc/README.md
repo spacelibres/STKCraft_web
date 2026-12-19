@@ -85,3 +85,10 @@ For rollback restore the preceding complete app checkout/build and restart
 proxy changed; validate the complete Caddyfile and reload Caddy. Check both
 main-site languages and the workspace after rollback. Do not restore mutable
 kernel aliases or modify numerical tolerances to hide a verification failure.
+## Time tool compatibility
+
+When a candidate uses the GitHub time source with `wgc_format_output` and the
+GeoCalc release suite expects 20 tools, the VPS runs a temporary copy of that
+suite with an exact 21-name comparison and checks the new tool’s required
+arguments. The upstream test file stays unchanged. Unexpected catalog changes
+must be reviewed before activation.

@@ -6,6 +6,10 @@ The site follows a simple release rule: **every commit that changes the product 
 step**. The smallest version component goes up by one, and the matching section is added in the
 same commit. `pnpm build` enforces the match between `package.json` and the newest heading.
 
+## [0.1.21] — 2026-12-19 — GeoCalc deployment compatibility
+
+- Verify the full 21-tool Time catalog and the new output formatter contract on VPS candidates while preserving the original registry suite.
+
 ## [0.1.20] — 2026-12-19 — Project directory and repository checks
 
 - Link all six repositories and distinguish current Lean proofs from the empty standalone repository.
