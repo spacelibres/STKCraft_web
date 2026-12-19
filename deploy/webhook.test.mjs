@@ -39,8 +39,13 @@ test('signed main pushes from three allowed repositories persist a deployment re
     assert.equal((await deliver('spacelibres/STKCraft_web','refs/heads/main',true,'ping')).status,200);
     assert.equal((await fetch(base+'/api/visitors')).status,401);
   } finally {
-    child.kill();
-    await new Promise(resolve=>child.once('exit',resolve));
+    if(child.exitCode===null && child.signalCode===null) {
+      const exited=new Promise(resolve=>child.once('exit',resolve));
+      const timeout=setTimeout(()=>child.kill('SIGKILL'),3000);
+      child.kill();
+      await exited;
+      clearTimeout(timeout);
+    }
     rmSync(dir,{recursive:true,force:true});
   }
 });

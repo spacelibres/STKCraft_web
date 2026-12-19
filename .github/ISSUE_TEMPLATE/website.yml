@@ -1,0 +1,17 @@
+name: Website problem
+description: Report a broken page, translation or orbit demo.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL and language
+      description: Remove private query parameters.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected result and observed result
+      description: Include browser and screen size if relevant. Omit IP addresses and location data.
+    validations:
+      required: true

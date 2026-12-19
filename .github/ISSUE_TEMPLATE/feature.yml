@@ -1,0 +1,9 @@
+name: Website improvement
+description: Suggest a feature, translation or project resource.
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change and who would benefit?
+    validations:
+      required: true

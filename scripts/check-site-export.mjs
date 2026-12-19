@@ -8,7 +8,17 @@ for (const [key, { tag: lang, dir }] of Object.entries(locales)) {
     new URL(`../out/${path}index.html`, import.meta.url),
     "utf8",
   );
-  if (!html.includes(`lang="${lang}"`))
+  const links = new Set([...html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)].map(match => match[1]));
+  for (const suffix of ["", "-Geocalc", "-time", "-SpaceEnv", "-MathLib4", "_web"]) {
+    const repo = "https://github.com/spacelibres/STKCraft" + suffix;
+    for (const url of [repo, repo + "/issues"]) {
+      if (!links.has(url)) throw Error("Missing project link " + url + " in " + lang);
+    }
+  }
+  for (const url of ["https://spacelibres.github.io/STKCraft-time/", "https://github.com/spacelibres/STKCraft/discussions", "https://github.com/spacelibres/STKCraft/tree/main/formal"]) {
+    if (!links.has(url)) throw Error("Missing resource " + url + " in " + lang);
+  }
+  if (!html.split(">")[1].includes(`lang="${lang}"`))
     throw new Error(`Missing document language: ${path}`);
   if (/artcraft|getartcraft|discord\.gg/i.test(html))
     throw new Error(`Legacy promotion in ${path}`);

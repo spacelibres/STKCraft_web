@@ -1,3 +1,4 @@
+import projects from "@/lib/projects.json";
 import languages from "@/lib/languages.json";
 import type { Lang, SiteContent } from "@/lib/content";
 import { content } from "@/lib/content";
@@ -49,13 +50,16 @@ function Sprite() {
 export function SitePage({ lang }: { lang: Lang }) {
   const c = content[lang];
   const base = lang === "en" ? "/" : `/${lang}/`;
+  const project = projects[lang];
+  const docs = "https://github.com/spacelibres/STKCraft/blob/main/docs/" + (lang.startsWith("zh") ? "" : "en/");
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "STKCraft",
     applicationCategory: "ScienceApplication",
     operatingSystem: "macOS, Windows, Linux, FreeBSD, Web",
-    url: "https://www.stkcraft.com/",
+    url: "https://www.stkcraft.com" + base,
+    inLanguage: languages[lang].tag,
     codeRepository: "https://github.com/spacelibres/STKCraft",
     license: "https://github.com/spacelibres/STKCraft/blob/main/LICENSE-APACHE",
     description: c.meta.description,
@@ -72,10 +76,16 @@ export function SitePage({ lang }: { lang: Lang }) {
         <Hero scroll={languages[lang].scroll} hero={c.hero} />
         <CraftSection craft={c.craft} />
         <WorkspaceSection workspace={c.workspace} />
-        <ModulesSection modules={c.modules} />
+        <ModulesSection modules={c.modules} project={project} docs={docs} />
         <FamilySection family={c.family} />
         <PrinciplesSection principles={c.principles} />
-        <StatusSection status={c.status} />
+        <StatusSection docs={docs} project={project} status={{
+          ...c.status,
+          meta: project.status, lede: project.progress,
+          shippedTitle: project.features, nextTitle: project.next,
+          shipped: [...c.status.shipped.slice(0,9), project.standards, project.ai, project.schema, project.proofs],
+          next: [project.tests,project.identity,project.state,project.commands,project.planning],
+        }} />
         <StartSection start={c.start} />
       </main>
       <Footer lang={lang} footer={c.footer} header={c.header} />

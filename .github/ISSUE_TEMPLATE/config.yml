@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: STKCraft discussions
+    url: https://github.com/spacelibres/STKCraft/discussions
+    about: Ask questions about the mission analysis software.
+  - name: Report a website security issue privately
+    url: https://github.com/spacelibres/STKCraft_web/security/advisories/new
+    about: Do not post credentials or vulnerability details in public issues.

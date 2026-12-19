@@ -6,6 +6,12 @@ The site follows a simple release rule: **every commit that changes the product 
 step**. The smallest version component goes up by one, and the matching section is added in the
 same commit. `pnpm build` enforces the match between `package.json` and the newest heading.
 
+## [0.1.20] — 2026-12-19 — Project directory and repository checks
+
+- Link all six repositories and distinguish current Lean proofs from the empty standalone repository.
+- Align implementation and planned work with the current roadmap in all 22 locales.
+- Add public destination checks, website contribution forms and CI. Bound webhook test shutdown.
+
 ## [0.1.19] — 2026-12-18 — 22 website languages
 
 - Add 18 translations, RTL layouts, shared static routes, localized metadata and alternate links for the full language set.
